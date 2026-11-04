@@ -8,7 +8,7 @@ Branch: `feat/olympus-universe-v1.2`. Base: `4f73b97`. Canonical comparison refe
 | --- | --- | --- |
 | OLY-00 | DONE, local baseline and source installation | Five source/manifest hashes and four new-document link sets validated; all 45 pre-existing tracked-file hashes preserved; credential-pattern scan found no matches; live baseline and both investigations complete; scoped file-tool write/read/removal passed |
 | OLY-01 | DONE, versioned host contract and parser | Canonical companion/schema and immutable runtime envelope implemented; 3 focused offline contract tests pass; exact legacy schemas and pre-existing file bytes preserved; no model calls |
-| OLY-02 | BLOCKED at activation | No named profiles provisioned. Advanced Delegation requires >=0.22.5; installed 0.22.2. Production upgrade/recreation requires specific approval |
+| OLY-02 | PARTIAL: eight declarations prepared | Eight fail-closed profile/SOUL/model/memory/authority declarations and pinned plugin/Telegram route intents validated by 3 tests; no live profile provisioned; Advanced Delegation activation remains blocked on >=0.22.5 |
 | OLY-03 | PARTIAL: local host boundary operational | Exclusive registry, host-issued scope-bound grants, cross-realm denial and sanitized bounded audit implemented; native tool interception/OS isolation and durable access audit not activated |
 | OLY-04 | PARTIAL: local dispatch operational | Seven deterministic scenarios pass: allowed action, forged/cross-realm denial, cancellation/expiry/revocation, governance admission, error without retry and route provenance; native profile delegation/provider calls remain gated |
 | OLY-05 | NOT STARTED | Mission ledger and Planning Room persistence not implemented |
