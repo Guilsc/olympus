@@ -39,7 +39,10 @@ class DispatchGate:
     model JSON. In-memory single-use grants fail closed after host restart.
     """
 
-    def __init__(self, registry, handlers, *, authorize, clock=time.monotonic):
+    def __init__(self, registry, handlers, *, authorize, clock=time.monotonic, audit_sink=None):
+        if audit_sink is not None and not callable(audit_sink):
+            raise TypeError("Invalid host audit sink")
+        self._audit_sink = audit_sink
         if not callable(authorize):
             raise TypeError("A host authorizer is required")
         self.registry = registry
@@ -60,12 +63,18 @@ class DispatchGate:
             return [dict(item) for item in self._audit]
 
     def _record(self, status, principal, request=None):
-        self._audit.append({
+        event = {
             "status": status, "principal": principal if isinstance(principal, str) and principal in ROLES else None,
             "mission_id": request.mission_id if request else None,
             "task_id": request.task_id if request else None,
             "capability": request.capability if request else None,
-        })
+        }
+        self._audit.append(event)
+        if self._audit_sink is not None:
+            try:
+                self._audit_sink(dict(event))
+            except Exception:
+                raise ExecutionFailed("Audit persistence failed; no new effect authorized; reconcile any earlier effect") from None
 
     def issue(self, principal, request, *, governance=None, ttl=60):
         with self._lock:
@@ -93,8 +102,8 @@ class DispatchGate:
                 self._record("denied", principal, request)
                 raise PermissionDenied("Host admission denied")
             token = secrets.token_urlsafe(32)
-            self._grants[token] = _Grant(request, self._clock() + ttl)
             self._record("granted", principal, request)
+            self._grants[token] = _Grant(request, self._clock() + ttl)
             return token
 
     def cancel(self, token):

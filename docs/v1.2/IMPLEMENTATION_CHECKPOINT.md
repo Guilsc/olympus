@@ -2,55 +2,83 @@
 
 ## Current boundary
 
-Branch: `feat/olympus-universe-v1.2`. Base: `4f73b97`. Canonical comparison reference: `origin/main` at `32d71ba4e5aea5cc84204dc3d90351c111ff46d8`. No main merge/push, production deployment or service restart is authorized by this checkpoint.
+Branch: `feat/olympus-universe-v1.2`. Initial continuation commit: `7911c1c`. The source branch was created from local `4f73b97`; canonical comparison reference remains `origin/main` at `32d71ba4e5aea5cc84204dc3d90351c111ff46d8`. Relevant upstream contracts were compared without reset, merge or normalization. No push, merge, Docker update, service restart or production activation occurred.
 
-| Block | Status | Evidence / remaining gate |
+| Block | Status | Executed scope and remaining gate |
 | --- | --- | --- |
-| OLY-00 | DONE, local baseline and source installation | Five source/manifest hashes and four new-document link sets validated; all 45 pre-existing tracked-file hashes preserved; credential-pattern scan found no matches; live baseline and both investigations complete; scoped file-tool write/read/removal passed |
-| OLY-01 | DONE, versioned host contract and parser | Canonical companion/schema and immutable runtime envelope implemented; 3 focused offline contract tests pass; exact legacy schemas and pre-existing file bytes preserved; no model calls |
-| OLY-02 | PARTIAL: eight declarations prepared | Eight fail-closed profile/SOUL/model/memory/authority declarations and pinned plugin/Telegram route intents validated by 3 tests; no live profile provisioned; Advanced Delegation activation remains blocked on >=0.22.5 |
-| OLY-03 | PARTIAL: local host boundary operational | Exclusive registry, host-issued scope-bound grants, cross-realm denial and sanitized bounded audit implemented; native tool interception/OS isolation and durable access audit not activated |
-| OLY-04 | PARTIAL: local dispatch operational | Seven deterministic scenarios pass: allowed action, forged/cross-realm denial, cancellation/expiry/revocation, governance admission, error without retry and route provenance; native profile delegation/provider calls remain gated |
-| OLY-05 | NOT STARTED | Mission ledger and Planning Room persistence not implemented |
-| OLY-06 | NOT STARTED | Native Kanban intake and Telegram profile routing not activated |
-| OLY-07 | NOT STARTED | End-to-end/resilience/backup-restore acceptance not run |
+| OLY-00 | DONE, prior baseline | Package installed/preserved and audited; safe-root repair validated. Prior observations reused, not re-audited. |
+| OLY-01 | DONE | Versioned canonical host companion, JSON Schema and immutable parser; exact legacy role schemas preserved; three focused tests pass. |
+| OLY-02 | PARTIAL | Eight inactive declarative profiles with identity/SOUL, isolated memory, no credential inheritance, deny-default tools/skills, native-default model reference and empty controlled fallbacks. Pinned plugin and Telegram route intentions prepared; three configuration tests pass. No live profiles provisioned. |
+| OLY-03 | PARTIAL | Exclusive registry and host-only, bounded, revocable single-use capability grants work locally; cross-realm/forged denial and persistent sanitized mission access audit exercised. Native tool interception and effective permissions across Hermes surfaces remain unverified/unactivated. |
+| OLY-04 | PARTIAL | Explicit local host adapters, direct/orchestrated admission, executor validation, cancellation/expiry/revocation, no automatic retry/fallback, and separate requested/resolved/observed provenance work locally. Real profile delegation/provider/model handoff remains blocked. |
+| OLY-05 | PARTIAL | Dedicated SQLite mission ledger, immutable intent, selective canonical Council/Lead, real attributed local-fixture contributions, decisions, versioned plans, host-attested approvals, orchestrated handoffs and task cross-references persist across reopen. Live specialist contributions and native execution integration remain unconnected. |
+| OLY-06 | PARTIAL | Normalized native-card contract, explicit initiative/subtask guards and stable board/card idempotent intake implemented/tested. Inactive shared-ingress Telegram routes prepared. No live card watcher, board mutation, gateway route or Telegram message activated. |
+| OLY-07 | PARTIAL, local checks only | Reopen/replay/conflicting-replay, denial, consumed-grant failure and audit-unavailable behavior checked. Real identity/channel smoke, crash injection, consistent backup/restore and production UAT/release remain unperformed. |
 
-Sources: [baseline and gaps](AS_IS_GAP_REPORT.md), [decision draft](IMPLEMENTATION_ADRS.md), [supplied runbook](../universe/v1.2/HERMES_DESKTOP_EXECUTION_PLAN_v1.2.md), [source manifest](../universe/v1.2/INSTALLATION_MANIFEST.json).
+“Operational locally” below means actual executed Python/SQLite code with explicit fixture handlers, **not Olympus operational in production**. No model-generated Council testimony, provider response or external receipt was fabricated.
 
-## Completed minimal checks
+## Changes delivered
 
-- Source package: ZIP CRC, safe paths, five source/target hashes, UTF-8 and DOCX readability/media preservation passed.
-- Offline repository baseline: four canonical integrity tests passed against this checkout. No model call was made.
-- Native config check/selected JSON reads passed. No full environment or credentials displayed.
-- Safe-root repair: only `/opt/workspace/olympus` added; actual `write_file` write, exact readback, exact-path removal and absence check passed. No chmod/chown or terminal-protection change.
-- Read-only upgrade assessment: native plan says Docker install cannot update in place and identifies gateway/dashboard as affected active services. Native update check exits 2 with Docker refusal. Nothing pulled/restarted; no compatible replacement image yet selected/tested.
+### Canonical contract and registry
 
-## Changes and preservation
+- [Host role companion](../../config/runtime/ROLE_CONTRACT.md) and [execution schema](../../config/runtime/execution.schema.json).
+- `olympus/contracts.py`: exact envelope validation, immutable payload, canonical identities and legacy Governor shape validation. Model-generated authority fields are rejected.
+- [Capability registry](../../config/runtime/capabilities.json) and `olympus/registry.py`: six domain-owned catalogue references plus one explicit Foundation entry; duplicate resources/ownership and unregistered capability use fail closed.
+- `olympus/execution.py`: trusted host policy/handler injection only; no built-in terminal/provider/network/MCP adapter. Opaque grants are bound to an immutable request/target/route and rechecked/consumed before invocation. They expire on host restart rather than silently surviving.
+- [Runtime usage and limits](LOCAL_RUNTIME.md). Tool filtering and this Python gate do not prove OS isolation or interception of native calls outside the API.
 
-OLY-00 files are restricted to `docs/universe/v1.2/` and `docs/v1.2/`. The continuation adds versioned companions under `config/runtime/`, the stdlib-only `olympus/` package and focused `tests/`. All earlier role definitions, historical validation records and 43 pre-existing line-ending changes remain outside these commits. The source DOCX remains intact. No plugins installed, live profiles created, tasks/cards changed, provider credentials redistributed or Telegram calls made.
+### Profiles and integrations
 
-Outside Git, the supported native CLI persisted the explicitly authorized safe-root key in the default runtime environment file; its exact readback and actual file-tool behavior are verified. Two read-only subagents completed; reuse their findings instead of spawning replacements. Full scratch checkpoint and pre-existing file hashes remain under `/opt/hermes-state/cache/scratch/olympus-v12-source-review/`.
+- [Eight profile declarations](../../config/runtime/profiles.json), [integration declarations](../../config/runtime/integrations.json) and [configuration mapping](PROFILE_CONFIGURATION.md).
+- All declarations remain inactive. No credentials, tokens or guessed Telegram IDs are present. No default profile is repurposed and no gateway/poller is duplicated.
+- Advanced Delegation remains pinned, orchestrator-only and blocked by its declared minimum version. Bot Forge is deferred in favor of native provisioning; Importers has no approved import and never copies authentication by default.
 
-## Continuation evidence
+### Planning Room and intake
 
-- OLY-00 local source/baseline commit: `7911c1c`.
-- OLY-01 companion/schema/parser commit: `baed6bc`; three offline contract tests pass.
-- OLY-03/04 focused test command: `python -m unittest discover -s tests -p test_execution.py -v`; seven tests pass after RED/GREEN slices. No model/provider calls.
-- Registry/dispatch changes protect only explicit trusted host adapters, not arbitrary native Hermes calls. No live host adapter is bound by the CLI.
-- The continuation checked the reported seven-file premise: Git initially had 43 pre-existing files, no new staged/uncommitted implementation edits. Their hashes match the recorded baseline.
+- `olympus/planning.py`: dedicated mission/governance ledger, never the native task database. Resolved `kanban.db` paths and unrelated existing database tables are refused. Canonical roles are enforced; aliases cannot become ownership principals.
+- `olympus/intake.py`: all eight roles in the Council Registry, only necessary capability Owners selected, one valid Lead, Orchestrator included for cross-realm work. Host-classified requirements are explicit; arbitrary intent is not silently AI-classified.
+- Stable exact board/card identity prevents creation/movement duplicate intake. Generated subtasks and noninitiative cards do not create missions. Conflicting intent/assignment replay is rejected, never overwritten. Intake/task-link interruption is repairable by replay; this is not an external distributed transaction.
+- `record_handoff` rejects direct Owner-to-other-Owner bypass. `capture_access` persists only sanitized mission-associated metadata. Unknown forged tokens stay in bounded local audit because they have no authenticated mission association.
+- [Planning API](PLANNING_ROOM.md), [normalized ingress/CLI integration](INTAKE_INTEGRATION.md).
+- `python -m olympus registry`, `check-envelope`, `plan` and `mission` are executable. Local planning persists actual mission state; there is no CLI approval/grant/native execution command. No call to the native board is implied.
 
-## Remaining milestone plan
+## Execution and test evidence
 
-1. Finish OLY-00 document-only validation and narrow commit; record the resulting commit in the next checkpoint entry. Do not stage unrelated line-ending changes.
-2. For OLY-01, implement the versioned execution contract beside the preserved legacy schemas, reconcile relevant canonical upstream changes, review the diff and run only affected offline schema/contract checks. No provider calls.
-3. Before OLY-02 activation, obtain specific approval for a tested Docker upgrade/maintenance window, or record an explicitly accepted alternative that meets the required owner-routing boundary. Do not install an incompatible delegation plugin.
-4. Provision profiles using actual installed CLI schemas, isolated credentials/memory and minimum tools; perform no unapproved model smoke call. Set a model budget/authority before the runbook's one-per-profile live identities.
-5. Proceed sequentially through capability enforcement, dispatch, persistence, native-board/channel integration and resilience gates. Run each minimal test bundle once after integration, rerunning only failures/impacted checks.
+RED/GREEN slices were observed for contract/dispatch loading, audit sanitization, Planning Room intake, both declarative files, canonical participant rejection, intake integration and the local CLI. The parent reviewed the two child deliveries, corrected aliases at the canonical boundary and exercised integration; children did not stage or commit.
 
-Examples of future commands, **not yet executed as activation**: scoped native profile creation, orchestrator-only Advanced Delegation installation, identity smoke calls, Kanban initiative creation and Telegram route activation. Consult their actual installed help/manifest before constructing arguments; this checkpoint does not invent command syntax or claim they ran.
+Focused modules:
 
-## Approvals and risk
+| Module | Tests |
+| --- | --- |
+| `tests/test_contracts.py` | 3 |
+| `tests/test_execution.py` | 7 |
+| `tests/test_profile_configuration.py` | 3 |
+| `tests/test_planning.py` | 4 |
+| `tests/test_intake_integration.py` | 3 |
+| `tests/test_cli.py` | 1 |
 
-The next runtime blocker is production image replacement for Hermes >=0.22.5, which affects the gateway serving existing sessions and its dashboard. Preserve mounts, current digest/overrides, configuration, profiles and sessions; establish consistent backup/restore and a rollback plan first. Use the existing Coolify deployment, not an in-container updater or duplicate service. External Telegram changes and live paid/provider scenarios remain separate gates.
+One final combined continuation-only run discovered **21 tests, all passing**. The earlier repository baseline audit/full historical fixtures were not rerun. No provider, Telegram or Native Kanban database was accessed. All ledger tests use temporary dedicated mission databases under the configured scratch directory.
 
-No expanded full test plan is generated yet: the runbook requires it only after functional completion. Documentation is not Olympus operational acceptance.
+The integration actually persisted a two-Owner fixture initiative, selected the minimal Council, recorded plan/host-attested approval/handoffs, executed both explicitly supplied local fixture handlers through the grant gate, persisted contributions/access events, reopened the database and replayed intake without duplication. Actual model provenance remains null when no real adapter supplies it. An unavailable audit sink prevented adapter invocation. This is deterministic local integration, not real-provider end-to-end acceptance.
+
+## Commits and preservation
+
+- `7911c1c`: prior source installation/baseline.
+- `baed6bc`: versioned host execution contracts.
+- `bdc22b9`: exclusive registry and local dispatch grants.
+- `aec377d`: eight profile and guarded integration declarations.
+- The following incremental commit contains Planning Room, intake, persistent audit and CLI integration; resolve it with `git log` rather than embedding its self-referential hash here.
+
+At continuation start Git showed **43 pre-existing changed files, not seven**, and no staged or uncommitted new implementation files. All 45 recorded original tracked-file hashes matched the prior checkpoint. Those legacy files, CRLF state and historical validation artifacts are excluded from this execution's commits. New edits are scoped to `olympus/`, `config/runtime/`, `tests/` and `docs/v1.2/`.
+
+Only two implementation subagents were used, with disjoint ownership and no recursive delegation; both finished. Existing audit findings were reused. No global plugin/profile changes or other project edits were made.
+
+## Next real integration gates
+
+1. **Compatible Hermes backend.** Installed Hermes remains 0.22.2; Advanced Delegation requires >=0.22.5. The previous native update plan confirmed this Docker image is not updatable in place and gateway/dashboard would be affected. Do not retry upgrade/restart or install incompatibly without specific production-impact authorization. Use the existing Coolify deployment, a compatible pinned image, preserved mounts/configuration/sessions and a consistent backup/rollback plan.
+2. **Trusted native execution adapter and effective isolation.** Bind authenticated host/profile identities, real readiness/assignment/approval scope and exact target/route restrictions. Do not expose unrestricted terminal/provider/MCP callbacks or claim this Python gate intercepts every native tool. Verify CLI/Desktop/Telegram effective tool permissions before activation.
+3. **Real profile/provider scenarios.** Resolve approved routes without credential cloning, agree the minimal authorized scenario/budget, then one identity smoke per actual profile as required by the runbook. No automatic fallback/retries.
+4. **Native board and Telegram activation.** Authenticate/normalize actual source events, derive exact verified board/chat/topic/user identities and protect against duplicate ingress. Shared existing ingress is the prepared topology; external Telegram changes retain specific approval gates. No guessed IDs or direct live database access.
+5. **Acceptance/release.** Verify real cross-realm initiative, persistent task links, failure/restart behavior and consistent backup/isolated restore. Only after functional completion create the separate expanded test/review plan and request release approval.
+
+The version gate did not stop independent source implementation. What remains is live integration/activation requiring a compatible runtime and authenticated operational inputs, not repetition of completed audits or another planning-only block.
