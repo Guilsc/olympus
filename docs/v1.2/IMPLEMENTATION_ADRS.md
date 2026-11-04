@@ -1,6 +1,6 @@
 # Olympus v1.2 implementation decisions
 
-Status: OLY-00 reconciliation draft, derived from the owner's authorized v1.2 sources. These decisions describe the intended implementation boundary, not installed enforcement. OLY-01 must turn the applicable decisions into reviewed, versioned contracts and focused checks before profile activation.
+Status: accepted for the owner-authorized v1.2 development scope. OLY-01 implements the separate [canonical host companion](../../config/runtime/ROLE_CONTRACT.md), [execution schema](../../config/runtime/execution.schema.json) and runtime parser with offline tests. Later sections remain target boundaries until their block acceptance; these decisions do not activate native tools or confer host authority.
 
 ## ADR-01: Preserve legacy contracts; version the execution boundary
 
@@ -8,7 +8,7 @@ Status: OLY-00 reconciliation draft, derived from the owner's authorized v1.2 so
 
 **Decision.** Preserve historical plans, fixtures, raw results and exact legacy role schemas. The new authorization supersedes historical implementation deferrals prospectively, not their recorded outcomes. Keep the Constitution's eight principles intact. Define a versioned host execution envelope instead of adding undeclared fields to exact legacy Governor, Orchestrator or Owner outputs. No declarative prompt may be silently treated as a tool-enabled runtime contract.
 
-**Consequence.** Runtime identity, execution permissions, mission events and actual task status are host responsibilities. A prompt update cannot itself enable execution. OLY-01 remains incomplete until the versioned companion contract and its lint/diff review are delivered.
+**Consequence.** Runtime identity, execution permissions, mission events and actual task status are host responsibilities. A prompt update cannot itself enable execution. The versioned companion now defines direct/orchestrated admission, immutable envelopes and host-only grants while legacy prompts and exact schemas remain byte-preserved.
 
 ## ADR-02: Host-owned grants and exclusive capabilities
 

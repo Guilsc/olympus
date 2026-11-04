@@ -7,7 +7,7 @@ Branch: `feat/olympus-universe-v1.2`. Base: `4f73b97`. Canonical comparison refe
 | Block | Status | Evidence / remaining gate |
 | --- | --- | --- |
 | OLY-00 | DONE, local baseline and source installation | Five source/manifest hashes and four new-document link sets validated; all 45 pre-existing tracked-file hashes preserved; credential-pattern scan found no matches; live baseline and both investigations complete; scoped file-tool write/read/removal passed |
-| OLY-01 | NOT STARTED; reconciliation draft available | Versioned host/role execution contract and focused consistency checks still required; existing prompts unchanged |
+| OLY-01 | DONE, versioned host contract and parser | Canonical companion/schema and immutable runtime envelope implemented; 3 focused offline contract tests pass; exact legacy schemas and pre-existing file bytes preserved; no model calls |
 | OLY-02 | BLOCKED at activation | No named profiles provisioned. Advanced Delegation requires >=0.22.5; installed 0.22.2. Production upgrade/recreation requires specific approval |
 | OLY-03 | NOT STARTED | Host capability grants and enforcement not implemented |
 | OLY-04 | NOT STARTED | Governed dispatch, profile delegation and model handoff not implemented |
