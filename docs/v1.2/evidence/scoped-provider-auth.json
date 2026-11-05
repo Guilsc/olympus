@@ -1,0 +1,42 @@
+{
+  "evidence_kind": "scoped_native_source_resolution_and_single_metadata_authentication",
+  "hermes_version": "0.22.7",
+  "provider": "custom:omniroute-vps",
+  "official_extension": "secrets.command",
+  "resolver_implementation": "olympus/provider_secret_helper.py",
+  "source_of_truth": "existing default-profile credential; no duplicate credential file",
+  "profile_scope": ["olympus-zeus", "olympus-hermes", "olympus-apollo", "olympus-athena", "olympus-hestia", "olympus-hephaestus", "olympus-prometheus", "olympus-aphrodite"],
+  "variables_exported_per_profile": 1,
+  "other_provider_or_service_variables_exported": 0,
+  "profile_auth_files_created": false,
+  "profile_env_files_changed": false,
+  "zeus_first_validation": {
+    "native_hydration": "passed",
+    "native_resolver": "ready",
+    "authentication": "passed",
+    "endpoint_operation": "HTTPS GET /models",
+    "http_requests": 1,
+    "sdk_max_retries": 0,
+    "redirects_followed": false,
+    "requested_route_advertised": true,
+    "model_generation_requests": 0
+  },
+  "subsequent_validation": {
+    "stage_1": ["olympus-hermes"],
+    "stage_2": ["olympus-apollo", "olympus-athena"],
+    "stage_3": ["olympus-hestia", "olympus-hephaestus", "olympus-prometheus", "olympus-aphrodite"],
+    "native_hydration_and_resolver": "passed_on_each_profile",
+    "additional_http_requests": 0,
+    "model_generation_requests": 0,
+    "native_config_outside_secrets_unchanged": true
+  },
+  "all_eight_config_and_credential_file_readbacks": "passed",
+  "deny_default_tools_and_empty_fallbacks": "preserved",
+  "memory_and_delegation_policy_changes": false,
+  "gateway_restart_or_infrastructure_changes": false,
+  "telegram_changes": false,
+  "production_kanban_writes": false,
+  "paid_models_or_fallbacks_authorized": false,
+  "real_mission": "not_started_pending_native_budget_retry_grant_and_cost_validation",
+  "limitations": "Native credential-resolution/authentication evidence only. The project supplies the restricted helper through the officially supported command source; no built-in share_from-profile API is claimed. No real inference, native grant acceptance or end-to-end mission has been demonstrated."
+}

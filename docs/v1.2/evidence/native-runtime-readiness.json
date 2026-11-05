@@ -1,5 +1,6 @@
 {
-  "evidence_kind": "sanitized_live_native_configuration_readback",
+  "evidence_kind": "historical_bootstrap_readback_before_scoped_provider_authorization",
+  "superseded_for_current_auth_state_by": "scoped-provider-auth.json",
   "hermes": {"version": "0.22.7", "reported_upstream": "b200f5bc", "install": "docker", "upgraded_in_this_run": false, "service_restarted": false},
   "profiles": [
     {"name": "olympus-zeus", "canonical_role": "governor", "files_readback": "passed", "scoped_provider_credential_available": false},

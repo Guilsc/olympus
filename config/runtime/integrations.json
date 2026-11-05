@@ -3,6 +3,7 @@
   "status": "partially_provisioned_inactive",
   "activate": false,
   "evidence_source": "docs/v1.2/LIVE_RUNTIME_CHECKPOINT.md",
+  "readiness_evidence": "docs/v1.2/evidence/scoped-provider-auth.json",
   "plugins": {
     "advanced_delegation": {
       "version": "1.0.0",

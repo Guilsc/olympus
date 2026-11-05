@@ -12,7 +12,7 @@ Branch: `feat/olympus-universe-v1.2`. This live continuation began at `c1c28b2`,
 | --- | --- | --- |
 | OLY-00 | DONE | Prior package/baseline and safe-root repair retained; Git/runtime differences reconciled safely. |
 | OLY-01 | DONE | Versioned canonical host companion/schema/parser and preserved exact legacy contracts. |
-| OLY-02 | PARTIAL, native profiles now materialized | Eight actual native profiles with SOUL, bundled Agent Contract, private memory and deny-default effective tools; scoped Advanced Delegation installed/enabled. Real identity/model smoke awaits scoped provider authentication. |
+| OLY-02 | PARTIAL, native profiles now materialized | Eight actual native profiles with SOUL, bundled Agent Contract, private memory and deny-default effective tools; scoped Advanced Delegation installed/enabled. Scoped source resolution now passes on all eight profiles and one Zeus metadata authentication passed; model smoke still awaits native budget/retry/grant/cost verification. |
 | OLY-03 | PARTIAL | Exclusive registry, local host grants and persistent mission audit work. Effective CLI/Telegram/API-server toolsets are empty across all eight profiles. Native per-call delegation grant enforcement is not installed; native delegate tool remains denied. No OS-isolation claim. |
 | OLY-04 | PARTIAL | Native gateway-backed process adapter and registry-safe bindings implemented/tested. It denies without trusted effective-policy verification. No actual provider execution, override/fallback activation or observed model receipt yet. |
 | OLY-05 | PARTIAL | Existing durable mission/Council/decision/approval/handoff ledger retained. Installed native Group Chat/Discussion capability evaluated for reuse; no room/model discussion created and no duplicate chat service added. |
@@ -71,11 +71,11 @@ Retained observed failures: renderer import/schema RED slices, preflight plugin-
 
 ## Real next gate and authorized continuation
 
-**All eight native secret scopes lack the selected OmniRoute credential.** Zeus's native resolver refuses with `AuthError`, without sending a model request. This does not establish a broken root connection; profile isolation deliberately does not inherit the default profile's credentials.
+**Scoped provider authorization is now implemented and validated.** The official `secrets.command` hook resolves only the authorized existing OmniRoute value through a restricted project helper. All eight scoped native resolvers pass, with unchanged profile credential files. Zeus passed exactly one authenticated metadata request and no model generation. The old `AuthError` is retained as bootstrap history, not the current gate. See [source/authority design](SCOPED_PROVIDER_AUTH.md) and [sanitized live evidence](evidence/scoped-provider-auth.json). The next gates are native budget/retry/grant and nonpaid route acceptance, not another credential-copy request.
 
 Before the already-requested minimal pilot:
 
-1. Obtain specific authorization for a scoped native reference to only the intended existing OmniRoute credential, or provision dedicated profile credentials through the secure UI. Never copy/symlink the root `.env`/auth store, inject all parent secrets, or request keys in chat.
+1. Scoped provider authority was explicitly granted and applied through the official command-source extension, with a single persistent source and exactly one exported variable per approved profile. Do not request the same authorization again, copy/symlink credential stores, or confuse cached resolution with mission authority. Four focused scope tests and staged native readbacks pass. The native budget/retry/grant review is still pending; do not execute a mission until it is resolved.
 2. Verify nonpaid route/budget and actual native retry/recovery/fallback behavior. The existing logical free-auto label alone is not billing evidence. Do not weaken the policy verifier to get a smoke test through.
 3. Install/test the native pre-tool grant boundary before exposing delegation. Route allowlisting alone does not consume mission grants or block parent-route fallback on an omitted profile.
 4. Run exactly the authorized small Zeus/Hermes/two-Owner scenario once ready, retaining failures, actual sessions/receipts and unknown provenance honestly. No retry/fallback without new authority. No additional pilot approval is needed merely because time passed; new spend, credential scope or sensitive external changes retain their own real gates.

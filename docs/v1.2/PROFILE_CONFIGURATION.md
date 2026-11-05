@@ -8,8 +8,7 @@ explicitly rendered and imported all eight actual native profiles through
 `olympus.profile_bundle` / `olympus.provision_profiles`; execution flags remain false.
 [`integrations.json`](../../config/runtime/integrations.json) now records the
 verified installed plugin state separately from permission to expose tools.
-See [live evidence](LIVE_RUNTIME_CHECKPOINT.md): all eight scoped provider credentials
-are absent and effective CLI/Telegram/API-server toolsets are empty. No credential
+See [live evidence](LIVE_RUNTIME_CHECKPOINT.md) and [authorized scoped resolution](SCOPED_PROVIDER_AUTH.md): all eight native provider scopes now resolve, while effective CLI/Telegram/API-server toolsets remain empty. No credential
 clone, gateway duplication, service restart or real model mission occurred.
 
 The existing [theme](../../config/theme.yaml), eight role contracts and
