@@ -51,6 +51,8 @@ This is the intended isolation boundary, not proof the root OmniRoute connection
 
 Native capability discovery emitted existing `dashboard-auth-basic` missing-password and `hermes-auto-titler` PyYAML environment warnings. No dashboard auth or shared plugin repair/restart was attempted. The profile tool-summary shortcut rejected noninteractive execution; the supported `tools list --platform cli` and native effective resolver supplied the actual denial evidence instead. These warnings do not justify touching working gateway authentication or the HTTPS deployment.
 
-## Next authorized work
+## Reviewed adapter delivery and next gate
 
-Complete the native process adapter and supported Kanban/channel adapter work in disjoint repository files, retain fixture regressions, and add an actual native pre-tool grant boundary before enabling delegation. Keep model/network/publishing effects disabled until scoped provider authentication and pilot cost authority are settled. Record actual failures and do not retry/fallback a real scenario without authorization.
+The two disjoint code deliveries have been reviewed and integrated: native Owner execution and registry-safe tool-free bindings, plus native Kanban CLI read/normalization and blocked-command preparation. Parent-added tests reject binding generation as a native web tool and reject generated tasks assigned to default/wrong Owners. Targeted acceptance passed 12 native process tests, 8 Kanban adapter tests, 2 profile-renderer tests, the changed plugin-state test and a registry ownership test. These use local protocol fixtures, not real provider/card receipts.
+
+Continue only after specific scoped credential authority, actual native budget/retry/cost verification and a per-call native grant boundary are established. The native delegate tool stays disabled; no root secrets are injected and no board writes/Telegram routes are activated. The already-requested small nonpaid pilot remains authorized once these real gates are met. No repeated version audit or upgrade is needed.

@@ -37,7 +37,7 @@ Names are intended mappings, not claims these profiles exist. Reuse verified mat
 
 **Model routing.** Use authorized native task-level provider/model overrides where compatible. Keep requested route, native resolved route and observed returned model separate; unknown values remain unknown. Select `profile_routes` for owner delegation once Advanced Delegation is compatible, not its mutually exclusive `model_map` backend. Model changes occur at explicit checkpoint/handoff boundaries; no assumed mid-call switching, retry or fallback authorization.
 
-**Consequence.** Profiles are not eight services and identity is not a model name. Installed Hermes 0.22.2 cannot satisfy Advanced Delegation's >=0.22.5 requirement. Upgrading the existing gateway is a separate production-impact gate, never a reason to bypass version enforcement.
+**Consequence.** Profiles are not eight services and identity is not a model name. The initial 0.22.2 compatibility gate was resolved by the independently maintained live 0.22.7 runtime. Advanced Delegation is now installed/enabled only for Olympus Hermes, with native execution still denied pending scoped provider authentication, effective native budget/retry policy and per-call host grants. Historical version evidence never authorizes another upgrade or a bypass.
 
 ## ADR-04: Proportional admission without weakening readiness
 
