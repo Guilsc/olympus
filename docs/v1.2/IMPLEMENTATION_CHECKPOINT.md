@@ -1,5 +1,17 @@
 # Olympus v1.2 implementation checkpoint
 
+## Strict isolated execution hardening — development complete, production denied
+
+The newest authorization is **isolated development only**. Earlier pilot-continuation instructions below do not authorize running the live pilot during this stage. The native verifier remains denied; the eight profiles, gateway, Telegram and production Kanban remain unchanged.
+
+- Added `olympus/supervisor.py`: durable execution admission/claim, request-bound single-use grants in front of the existing `DispatchGate`, unique semantic operation reservations, separate attempt limits, deadline/revocation/cancellation states, conservative interruption recovery and accounting reservation/reconciliation. No native permissive fallback or automatic side-effect retry.
+- Added `olympus/isolated_worker.py`: explicit-start POSIX fixture transport with scrubbed environment, bounded JSON, own-group cleanup and no remote-cancellation assertion. This is not an OS sandbox or a newly enabled native executor.
+- Added `tests/test_supervisor.py` and `tests/test_isolated_worker.py`. Final affected checks passed **43 tests**: 24 supervisor, 11 worker, seven existing dispatch tests and one existing native deny-default attestation test. No failures/errors/skips/resource warnings; no full suite or live model call. Actual subprocess timeout and abrupt `os._exit(27)` before/after a fake effect are included.
+- Preserved every recorded hash for the **43 pre-existing dirty files**. New artifacts and this checkpoint are scoped separately; no reset, merge, push, provider credential change, native core patch or production service operation.
+- [Security boundary, enforced guarantees, conditional limits and remaining gates](ISOLATED_EXECUTION_SUPERVISOR.md); [generated execution evidence with exact test names](evidence/isolated-execution-safety.json). Review fixed point: `f3d304f2d4a4e54b8849a7164e00a0015b0dfb62`. The scoped incremental commit is discoverable with `git log -1 --oneline -- olympus/supervisor.py`.
+
+**Remaining gate:** mediation of every actual native tool/provider request, trusted session identity and usage receipts, verified remote cancellation semantics, suitable untrusted-worker isolation and explicit cost-risk authority where an external monetary cap is unavailable. Integer accounting units are not an absolute monetary limit. A supervisor deadline revokes further permits; an already-authorized remote effect can remain uncertain and cannot be automatically retried. Keep the native pilot blocked; stop before activation, permission changes or service interruption.
+
 ## Current execution gate after provider authorization
 
 Commit `33b359f` completed the scoped native provider link: all eight resolvers pass, Zeus passed one metadata request and no inference was sent. The targeted native safety review is now complete and **blocks the real pilot**: ordinary retry configuration does not eliminate format/empty recovery, the budget/client timeout is not a proven hard worker deadline, and outer pre-tool hook failures fail open. Keep the native verifier denied and all execution tools disabled. See [verified source findings and alternatives](NATIVE_EXECUTION_GATE.md) and [machine-readable safety evidence](evidence/native-execution-safety.json). No core/runtime config, service, Telegram or production board change was made to work around this gate.
