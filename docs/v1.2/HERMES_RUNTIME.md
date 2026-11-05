@@ -1,5 +1,7 @@
 # Native Hermes execution adapter
 
+**Current gate:** scoped provider authentication has passed, but the installed native failure paths do not meet the strict policy required below. The verifier remains denied; no real mission was sent. See [source-verified execution gate](NATIVE_EXECUTION_GATE.md). `api_max_retries: 1`, an empty fallback list or a pre-tool hook alone cannot clear it.
+
 `olympus.hermes_runtime.NativeHermesRunner` is a trusted-host callable for an
 `ExecutionRequest`. It returns the existing `olympus.execution.AdapterResult`;
 it does not provision profiles, grant capabilities, load credentials, or activate

@@ -1,5 +1,9 @@
 # Olympus v1.2 implementation checkpoint
 
+## Current execution gate after provider authorization
+
+Commit `33b359f` completed the scoped native provider link: all eight resolvers pass, Zeus passed one metadata request and no inference was sent. The targeted native safety review is now complete and **blocks the real pilot**: ordinary retry configuration does not eliminate format/empty recovery, the budget/client timeout is not a proven hard worker deadline, and outer pre-tool hook failures fail open. Keep the native verifier denied and all execution tools disabled. See [verified source findings and alternatives](NATIVE_EXECUTION_GATE.md) and [machine-readable safety evidence](evidence/native-execution-safety.json). No core/runtime config, service, Telegram or production board change was made to work around this gate.
+
 ## Current verified runtime — do not repeat the upgrade
 
 The live native CLI reports **Hermes Agent 0.22.7**, upstream identifier `b200f5bc`, Docker install, Python 3.14.9. Advanced Delegation's verified minimum is >=0.22.5, so the old 0.22.2 compatibility gate is resolved. Historical baseline documents remain preserved; they are not current runtime evidence. No Docker upgrade, container replacement, gateway restart, network/DNS/firewall change or gateway-authentication change occurred in this continuation.
@@ -75,7 +79,7 @@ Retained observed failures: renderer import/schema RED slices, preflight plugin-
 
 Before the already-requested minimal pilot:
 
-1. Scoped provider authority was explicitly granted and applied through the official command-source extension, with a single persistent source and exactly one exported variable per approved profile. Do not request the same authorization again, copy/symlink credential stores, or confuse cached resolution with mission authority. Four focused scope tests and staged native readbacks pass. The native budget/retry/grant review is still pending; do not execute a mission until it is resolved.
+1. Scoped provider authority was explicitly granted and applied through the official command-source extension, with a single persistent source and exactly one exported variable per approved profile. Do not request the same authorization again, copy/symlink credential stores, or confuse cached resolution with mission authority. Four focused scope tests and staged native readbacks pass. The native budget/retry/grant review completed and the current execution path does not meet the strict contract; retain denial until a validated correction or explicit contract decision, not a permissive callback.
 2. Verify nonpaid route/budget and actual native retry/recovery/fallback behavior. The existing logical free-auto label alone is not billing evidence. Do not weaken the policy verifier to get a smoke test through.
 3. Install/test the native pre-tool grant boundary before exposing delegation. Route allowlisting alone does not consume mission grants or block parent-route fallback on an omitted profile.
 4. Run exactly the authorized small Zeus/Hermes/two-Owner scenario once ready, retaining failures, actual sessions/receipts and unknown provenance honestly. No retry/fallback without new authority. No additional pilot approval is needed merely because time passed; new spend, credential scope or sensitive external changes retain their own real gates.
