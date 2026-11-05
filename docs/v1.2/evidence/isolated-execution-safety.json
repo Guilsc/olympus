@@ -8,8 +8,9 @@
   "passed": true,
   "preserved_baseline_files": 43,
   "production_activated": false,
-  "recorded_at_utc": "2026-11-05T23:32:23.820177+00:00",
+  "recorded_at_utc": "2026-11-05T23:36:16.610054+00:00",
   "remote_cancellation_guaranteed": false,
+  "repository_bytecode_artifacts_created": false,
   "review_fixed_point": "f3d304f2d4a4e54b8849a7164e00a0015b0dfb62",
   "scope": "isolated deterministic providers/tools and local fixture processes only",
   "skipped": 0,
@@ -17,7 +18,7 @@
     "olympus/isolated_worker.py": "f85f8741124e708f63f60be055b4e54c9f899fa76ad888f53f3a14513ac42153",
     "olympus/supervisor.py": "26db4570745e317f7a96c080bdc30dcf0094712a32013b2dd29e7dcecb8d217a",
     "tests/test_isolated_worker.py": "f75a73a240cd8307980f6116d0db103ed83b365ff806f1025afdf7d785da38a5",
-    "tests/test_supervisor.py": "08e2ebaaf5a59f3edc08f839b2494ee5532bcf9e48469725cf3ff6dcc63ec367"
+    "tests/test_supervisor.py": "63662247fe7ace790a4399e8f5868d3d3134029b34654f4946deac942c68d8a5"
   },
   "test_names": [
     "test_supervisor.SupervisorTests.test_abrupt_controller_exit_before_or_after_effect_never_redispatches",

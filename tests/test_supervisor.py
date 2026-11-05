@@ -61,7 +61,7 @@ class SupervisorTests(unittest.TestCase):
     def test_actual_process_completion_reconciles_only_verified_usage(self):
         script = Path(self.temp.name) / "fixture.py"
         script.write_text('import json,sys\nprint(json.dumps(dict(output=json.load(sys.stdin),usage_units=0,model_attempts=0,recovery_attempts=0)))\n')
-        worker = ProcessWorker([sys.executable, "-I", str(script)], cwd=self.temp.name)
+        worker = ProcessWorker([sys.executable, "-I", "-B", str(script)], cwd=self.temp.name)
         self.addCleanup(worker.cancel)
         # Independent fixture contract: this fixed script invokes no provider.
         self.supervisor.receipt_verifier = lambda snapshot, receipt: receipt["usage_units"] == 0
@@ -352,7 +352,7 @@ class SupervisorTests(unittest.TestCase):
     def test_real_local_worker_timeout_is_bounded_and_remote_state_is_uncertain(self):
         script=Path(self.temp.name)/"blocked.py"
         script.write_text("import time\ntime.sleep(60)\n")
-        worker=ProcessWorker([sys.executable,"-I",str(script)],cwd=self.temp.name)
+        worker=ProcessWorker([sys.executable,"-I","-B",str(script)],cwd=self.temp.name)
         self.addCleanup(worker.cancel)
         eid=self.supervisor.admit(OWNER,REQUEST,idempotency_key="real-timeout",reserved_units=1,deadline_seconds=0.2)["execution_id"]
         started=time.monotonic()
@@ -461,7 +461,7 @@ token=s.issue_grant(eid,"crash-effect")
 Path({str(identity)!r}).write_text(eid)
 s.invoke(eid,{OWNER!r},{CAPABILITY!r},token,"crash-effect")
 ''')
-                worker=ProcessWorker([sys.executable,"-I",str(script)],cwd=self.temp.name)
+                worker=ProcessWorker([sys.executable,"-I","-B",str(script)],cwd=self.temp.name)
                 self.addCleanup(worker.cancel)
                 worker.start({})
                 deadline=time.monotonic()+3
