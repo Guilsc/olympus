@@ -1,5 +1,11 @@
 # Olympus v1.2 implementation checkpoint
 
+## Live continuation: current native state supersedes historical runtime gates
+
+Live CLI verification now reports **Hermes 0.22.7**, not 0.22.2. All eight named native profiles were imported with identity, SOUL, Agent Contracts and private memory, without cloning credentials or creating independent gateways. Effective CLI/Telegram/API-server toolsets are empty for every profile. Advanced Delegation 1.0.0 at official pin `e404b6816b20237a82f6fbe2749b5a576cf75dba` is installed/enabled only on Olympus Hermes; native `profile_routes` contains the six Owners. The `delegate_task` tool remains disabled pending the host grant guard. No upgrade/restart occurred.
+
+The new real readiness gate is **missing scoped OmniRoute credentials on all eight profiles**. A native resolver probe for Zeus refuses with `AuthError`; no model request was made and no credentials were copied. See [live runtime checkpoint](LIVE_RUNTIME_CHECKPOINT.md) for actual provisioning, failure and readback evidence. The older version-gate descriptions below are historical and must not trigger another upgrade.
+
 ## Current boundary
 
 Branch: `feat/olympus-universe-v1.2`. Initial continuation commit: `7911c1c`. The source branch was created from local `4f73b97`; canonical comparison reference remains `origin/main` at `32d71ba4e5aea5cc84204dc3d90351c111ff46d8`. Relevant upstream contracts were compared without reset, merge or normalization. No push, merge, Docker update, service restart or production activation occurred.
