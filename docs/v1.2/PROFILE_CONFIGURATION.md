@@ -2,14 +2,15 @@
 
 ## Status and scope
 
-[`profiles.json`](../../config/runtime/profiles.json) and
-[`integrations.json`](../../config/runtime/integrations.json) are Olympus-owned
-**declarations**, not native Hermes configuration files. Nothing automatically
-loads them into Hermes Core. They create no real profiles, SOUL files, memory
-stores, credentials, gateways, cron jobs, plugin installations or Telegram routes.
-Their denial flags express intended policy, not proven effective enforcement.
-All activation flags are false. Merely changing a flag is not provisioning or
-permission to activate; no activation executor is supplied here.
+[`profiles.json`](../../config/runtime/profiles.json) remains the source declaration,
+not a native config or an automatic activation switch. The live continuation
+explicitly rendered and imported all eight actual native profiles through
+`olympus.profile_bundle` / `olympus.provision_profiles`; execution flags remain false.
+[`integrations.json`](../../config/runtime/integrations.json) now records the
+verified installed plugin state separately from permission to expose tools.
+See [live evidence](LIVE_RUNTIME_CHECKPOINT.md): all eight scoped provider credentials
+are absent and effective CLI/Telegram/API-server toolsets are empty. No credential
+clone, gateway duplication, service restart or real model mission occurred.
 
 The existing [theme](../../config/theme.yaml), eight role contracts and
 [reviewed baseline](AS_IS_GAP_REPORT.md) remain authoritative. The
@@ -67,14 +68,14 @@ no owner invokes a peer directly or overrides governance/human approval.
 
 ## Prepared plugin topology
 
-Pins are reused from the existing report, not newly audited. `installed: false`
-records the reviewed baseline/intended uninstalled state, not a live installation
-probe. Installation and activation require separate approval and exact-pin
-permission/dependency review.
+Pins are retained from the earlier review. Advanced Delegation's current README,
+manifest and installed source were rechecked against live 0.22.7; its installed/enabled
+state was read back. Plugin enablement is separate from native tool/mission permission.
+Other plugins remain deferred; historical 0.22.2 is not a current runtime gate.
 
 | Integration | Reviewed version / minimum Hermes | Target and decision |
 | --- | --- | --- |
-| Advanced Delegation | `1.0.0` / `>=0.22.5` | Only canonical `orchestrator` (`olympus-hermes`); blocked by observed installed `0.22.2`. No bypass or installation. |
+| Advanced Delegation | `1.0.0` / `>=0.22.5` | Compatible with live 0.22.7; installed/enabled only on `olympus-hermes`, with six Owner profile routes. Native delegate tool remains denied pending scoped auth and host grants. |
 | Bot Forge | `0.15.3` / `>=0.21` | Deferred, no targets; native profile CLI preferred. Gateway creation and credential inheritance remain review gates. |
 | Agent Importers | `1.2.1` / `>=0.21.6` | Not installed, no targets or approved items. Specific source/item approval and reviewed dry-run output required; no indiscriminate auth import. |
 
@@ -131,9 +132,12 @@ The mapping to implement and verify later is:
    to the existing ingress's supported native profile-routing mechanism. Review
    exact bindings, auth and duplicate-poller risk before a permitted smoke test.
 
-No command has run against native profile management and no later mapping is
-claimed implemented. These JSON keys are a reviewable Olympus contract, not a
-promise that the installed native version accepts equivalent settings.
+The live continuation completed native restricted import and readback for all eight
+profiles; the procedure above is not evidence that nothing was provisioned. Native
+configs are separate from these JSON declarations. Model identity smoke, provider
+readiness and tool/route activation remain gated. Selected native model references
+contain no credentials; sharing the intended provider secret needs explicit scope
+authorization. A logical free-auto route name alone is not cost evidence.
 
 ## Offline verification
 

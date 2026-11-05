@@ -85,7 +85,7 @@ class ProfileConfigurationTests(unittest.TestCase):
 
     def test_plugins_and_telegram_are_pinned_canonical_and_fail_closed(self):
         config = load("integrations.json")
-        self.assertEqual(config["status"], "declaration_only")
+        self.assertEqual(config["status"], "partially_provisioned_inactive")
         self.assertFalse(config["activate"])
         pins = {
             "advanced_delegation": ("1.0.0", "e404b6816b20237a82f6fbe2749b5a576cf75dba", ">=0.22.5"),
@@ -100,13 +100,14 @@ class ProfileConfigurationTests(unittest.TestCase):
             self.assertEqual((plugin["version"], plugin["source_pin"], plugin["requires_hermes"]), (version, pin, minimum))
             self.assertIn(pin, audit)
             self.assertIn(pin, plugin["source_url"])
-            self.assertFalse(plugin["installed"])
+            self.assertEqual(plugin["installed"], identifier == "advanced_delegation")
             self.assertFalse(plugin["activate"])
             self.assertLessEqual(set(plugin["targets"]), set(EXPECTED))
         delegation = plugins["advanced_delegation"]
         self.assertEqual(delegation["targets"], ["orchestrator"])
-        self.assertEqual(delegation["observed_hermes"], "0.22.2")
-        self.assertEqual(delegation["state"], "blocked_incompatible_runtime")
+        self.assertEqual(delegation["observed_hermes"], "0.22.7")
+        self.assertTrue(delegation["enabled"])
+        self.assertEqual(delegation["state"], "installed_enabled_native_tool_gated")
         self.assertEqual(plugins["bot_forge"]["state"], "deferred_native_cli_preferred")
         self.assertEqual(plugins["agent_importers"]["targets"], [])
         self.assertEqual(plugins["agent_importers"]["import_auth"], False)

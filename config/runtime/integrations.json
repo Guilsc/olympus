@@ -1,26 +1,27 @@
 {
   "version": 1,
-  "status": "declaration_only",
+  "status": "partially_provisioned_inactive",
   "activate": false,
-  "evidence_source": "docs/v1.2/AS_IS_GAP_REPORT.md",
+  "evidence_source": "docs/v1.2/LIVE_RUNTIME_CHECKPOINT.md",
   "plugins": {
     "advanced_delegation": {
       "version": "1.0.0",
       "source_pin": "e404b6816b20237a82f6fbe2749b5a576cf75dba",
       "source_url": "https://github.com/NousResearch/hermes-official-plugins/tree/e404b6816b20237a82f6fbe2749b5a576cf75dba/advanced-delegation",
       "requires_hermes": ">=0.22.5",
-      "observed_hermes": "0.22.2",
+      "observed_hermes": "0.22.7",
       "targets": [
         "orchestrator"
       ],
-      "installed": false,
+      "installed": true,
+      "enabled": true,
       "activate": false,
-      "state": "blocked_incompatible_runtime",
+      "state": "installed_enabled_native_tool_gated",
       "activation_gates": [
-        "approved_compatible_pinned_runtime",
-        "review_pinned_permissions_and_dependencies",
-        "orchestrator_only_scope",
-        "explicit_human_activation_approval"
+        "verified_scoped_provider_authentication",
+        "verified_native_budget_and_retry_policy",
+        "host_grant_guard_before_native_delegation",
+        "verified_nonpaid_pilot_route"
       ]
     },
     "bot_forge": {
