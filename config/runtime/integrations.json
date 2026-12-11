@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "status": "partially_provisioned_inactive",
+  "activate": false,
+  "evidence_source": "docs/v1.2/LIVE_RUNTIME_CHECKPOINT.md",
+  "readiness_evidence": "docs/v1.2/evidence/scoped-provider-auth.json",
+  "plugins": {
+    "advanced_delegation": {
+      "version": "1.0.0",
+      "source_pin": "e404b6816b20237a82f6fbe2749b5a576cf75dba",
+      "source_url": "https://github.com/NousResearch/hermes-official-plugins/tree/e404b6816b20237a82f6fbe2749b5a576cf75dba/advanced-delegation",
+      "requires_hermes": ">=0.22.5",
+      "observed_hermes": "0.22.7",
+      "targets": [
+        "orchestrator"
+      ],
+      "installed": true,
+      "enabled": true,
+      "activate": false,
+      "state": "installed_enabled_native_tool_gated",
+      "activation_gates": [
+        "verified_scoped_provider_authentication",
+        "verified_native_budget_and_retry_policy",
+        "host_grant_guard_before_native_delegation",
+        "verified_nonpaid_pilot_route"
+      ]
+    },
+    "bot_forge": {
+      "version": "0.15.3",
+      "source_pin": "b313916b25aa631af7b473cd0ac1d72737b0aa72",
+      "source_url": "https://github.com/BkashJEE/hermes-bot-forge/tree/b313916b25aa631af7b473cd0ac1d72737b0aa72",
+      "requires_hermes": ">=0.21",
+      "targets": [],
+      "installed": false,
+      "activate": false,
+      "state": "deferred_native_cli_preferred",
+      "activation_gates": [
+        "demonstrated_native_capability_gap",
+        "review_gateway_creation_and_credential_inheritance",
+        "explicit_human_activation_approval"
+      ]
+    },
+    "agent_importers": {
+      "version": "1.2.1",
+      "source_pin": "471acd3b4d0d5c12f6f0f6b42db4a2f52a912dba",
+      "source_url": "https://github.com/NousResearch/hermes-official-plugins/tree/471acd3b4d0d5c12f6f0f6b42db4a2f52a912dba/agent-importers",
+      "requires_hermes": ">=0.21.6",
+      "targets": [],
+      "installed": false,
+      "activate": false,
+      "state": "not_installed_no_approved_import",
+      "import_auth": false,
+      "approved_items": [],
+      "dry_run_required": true,
+      "activation_gates": [
+        "specific_source_and_item_approval",
+        "review_dry_run_output",
+        "no_indiscriminate_auth_import",
+        "explicit_human_activation_approval"
+      ]
+    }
+  },
+  "telegram": {
+    "activate": false,
+    "ingress": "existing_shared_ingress",
+    "new_gateway": false,
+    "new_poller": false,
+    "unmatched_route": "deny",
+    "activation_gates": [
+      "verify_exact_chat_and_thread_ids",
+      "verify_authorized_user_ids",
+      "verify_existing_ingress_auth",
+      "verify_profile_isolation_and_effective_permissions",
+      "explicit_human_activation_approval"
+    ],
+    "routes": {
+      "governor": {
+        "profile_id": "governor",
+        "activate": false,
+        "chat_id": null,
+        "thread_id": null,
+        "authorized_user_ids": [],
+        "ids_verified": false,
+        "auth_verified": false
+      },
+      "orchestrator": {
+        "profile_id": "orchestrator",
+        "activate": false,
+        "chat_id": null,
+        "thread_id": null,
+        "authorized_user_ids": [],
+        "ids_verified": false,
+        "auth_verified": false
+      },
+      "professional_delivery_owner": {
+        "profile_id": "professional_delivery_owner",
+        "activate": false,
+        "chat_id": null,
+        "thread_id": null,
+        "authorized_user_ids": [],
+        "ids_verified": false,
+        "auth_verified": false
+      },
+      "research_learning_owner": {
+        "profile_id": "research_learning_owner",
+        "activate": false,
+        "chat_id": null,
+        "thread_id": null,
+        "authorized_user_ids": [],
+        "ids_verified": false,
+        "auth_verified": false
+      },
+      "personal_life_owner": {
+        "profile_id": "personal_life_owner",
+        "activate": false,
+        "chat_id": null,
+        "thread_id": null,
+        "authorized_user_ids": [],
+        "ids_verified": false,
+        "auth_verified": false
+      },
+      "systems_automation_owner": {
+        "profile_id": "systems_automation_owner",
+        "activate": false,
+        "chat_id": null,
+        "thread_id": null,
+        "authorized_user_ids": [],
+        "ids_verified": false,
+        "auth_verified": false
+      },
+      "experimentation_owner": {
+        "profile_id": "experimentation_owner",
+        "activate": false,
+        "chat_id": null,
+        "thread_id": null,
+        "authorized_user_ids": [],
+        "ids_verified": false,
+        "auth_verified": false
+      },
+      "creative_media_owner": {
+        "profile_id": "creative_media_owner",
+        "activate": false,
+        "chat_id": null,
+        "thread_id": null,
+        "authorized_user_ids": [],
+        "ids_verified": false,
+        "auth_verified": false
+      }
+    }
+  }
+}

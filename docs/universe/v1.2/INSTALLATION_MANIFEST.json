@@ -1,0 +1,13 @@
+{
+  "archive_name": "OLYMPUS_UNIVERSE_v1.2_DOCUMENTACAO_E_EXECUCAO_3660.zip",
+  "archive_sha256": "860c15a67b3662c047375b8a54d842853fd35eb1ced2c5cd8a008eff1a514d6a",
+  "verification": "ZIP CRC passed; all five installed files match source SHA-256; Markdown decoded as UTF-8; DOCX internal CRC and document XML passed, with 16 embedded media files retained.",
+  "files": [
+    {"archive_entry": "HERMES_DESKTOP_EXECUTION_PLAN_v1.2.md", "installed_path": "HERMES_DESKTOP_EXECUTION_PLAN_v1.2.md", "size_bytes": 22049, "sha256": "21a01cfa6c0d85e904406b2f64fe7d69acc9599e0393968f822e37863c5a8836"},
+    {"archive_entry": "HISTORICO_INTEGRAL_v1.2_ANTERIOR.md", "installed_path": "history/HISTORICO_INTEGRAL_v1.2_ANTERIOR.md", "size_bytes": 52149, "sha256": "70a0f00d274d2a31269e7ca76a54da7709d5c3683271a8dfddf617ab076c6363"},
+    {"archive_entry": "HISTORICO_ORIGINAL_v1.2_2026-10-28.docx", "installed_path": "history/HISTORICO_ORIGINAL_v1.2_2026-10-28.docx", "size_bytes": 6962296, "sha256": "d4a9b7aab13003b479e1266c27075533f6319bbf0240d8e9754b8a75ba590e78"},
+    {"archive_entry": "README_PACOTE.md", "installed_path": "README_PACOTE.md", "size_bytes": 831, "sha256": "ca27181cb916d005d2bc91388792881afca058d9658b47cd185d4b8acbb1019f"},
+    {"archive_entry": "UNIVERSE_ARCHITECTURE_v1.2_CONSOLIDATED.md", "installed_path": "UNIVERSE_ARCHITECTURE_v1.2_CONSOLIDATED.md", "size_bytes": 40725, "sha256": "190166afe3623d720fbcb996d1079d0545f019a0949e6507bdb33983e051f7f9"}
+  ],
+  "preservation": "Original document bytes are retained, including language and historical statements. Imported sources are not newly authored English project documentation."
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "olympus-team/1",
+  "board": "olympus",
+  "mode": "operator-mediated-runtime-partial",
+  "native_intake_posting": true,
+  "automatic_dispatch": false,
+  "native_profile_turns": "explicit operator invocation; included-usage preflight required",
+  "runtime_text_lane": "specialist live-verified; review blocked awaiting one retry approval",
+  "shared_native_dispatcher_observed": true,
+  "global_auxiliary_cost_certified": false,
+  "hard_native_card_deadline_verified": false,
+  "temporary_helpers_enabled": false,
+  "grill_multi_profile_execution_enabled": false,
+  "wiki_publication_enabled": false,
+  "budgets": {
+    "concurrent_workers": 1,
+    "helper_concurrency": 1,
+    "nested_helpers": false,
+    "helper_iterations": 8,
+    "helper_inactivity_seconds": 120,
+    "helper_total_seconds_required": 120,
+    "card_runtime_seconds": 120,
+    "retry_count": 0,
+    "consultation_rounds": 2,
+    "consultation_participants_max": 3,
+    "consultation_total_tokens": 6000,
+    "consultation_total_seconds": 180
+  },
+  "promotion": {
+    "successful_distinct_uses": 3,
+    "frequency_days": 30,
+    "window_status": "provisional",
+    "automatic_install": false,
+    "owner_review_required": true,
+    "version_scoped": true
+  },
+  "activation_gates": [
+    "verified_free_only_main_and_auxiliary_routes",
+    "effective_per_profile_tool_permissions_without_Telegram_changes",
+    "authenticated_admission_and_profile_dispatch",
+    "hard_helper_total_time_and_per_task_capability_subset",
+    "native_review_and_cancellation_acceptance"
+  ],
+  "privacy": "Private initiative data stays in native board; repository contains templates and sanitized evidence only."
+}
