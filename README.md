@@ -54,6 +54,13 @@ The [role directory](OLYMPUS_ROLE_DIRECTORY.md) explains the boundaries. The [ma
 
 [Read the state transitions](docs/team/README.md) · [Inspect the room contract](docs/team/PLANNING_ROOM.md) · [Review the approval bridge](olympus/approval_bridge.py)
 
+### Follow a Grill discussion
+
+Open **Bots → Planning Room** in Hermes. Watch for the planning card ID, round and speaker position. Each completed reply shows the specialist’s position, checks and limitations. The next speaker is named while the round is open. The final reply indicates whether everyone agreed. The room refreshes on the client’s normal schedule.
+
+Reading the discussion requires no message or extra model call. Olympus publishes each validated reply in its own settled transaction, so earlier replies remain visible if a later turn fails. Only a full round can establish consensus. The approval step and the final delivery still use the original conversation.
+
+
 ## Skills and knowledge
 
 ![Role focus, assignment-specific skill selection, lightweight Grill turns and prioritization after four distinct initiatives](docs/assets/knowledge.svg)

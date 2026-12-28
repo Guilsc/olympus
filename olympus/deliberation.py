@@ -18,9 +18,18 @@ async def agree(worker,info,team,request,assignments,selection,key,remember=None
             return dict(status='divergência pendente',proposal=proposal,positions=previous,rounds=n-1,needs=needs)
         seen.add(fingerprint)
         tag='grill:'+hashlib.sha256(key.encode()).hexdigest()[:16]+':'+str(n)
-        debate=council.discussion(info,f'Grill · Rodada {n}\n\nProposta em discussão\n\n'+proposal,tag)
+        if list(info['assigned_turns'])!=list(team):
+            raise ValueError('Grill order')
         current={};votes=[]
-        for role in team:
+        for index,role in enumerate(team):
+            # A native discussion must always settle in one transaction. Publish
+            # each finished vote separately, with the same card and stable turn ID.
+            label=f'Grill · Rodada {n} · {index+1}/{len(team)}'
+            if not index:
+                label+='\n\nProposta em discussão\n\n'+proposal
+            # Only the selected speaker may be addressed, never quoted mentions.
+            label='@'+role[8:]+' · '+label.replace('@','@'+chr(0x200b))
+            debate=council.Round(info,label,tag+':turn:'+role)
             if debate.next().member.profile!=role:raise ValueError('Grill order')
             data=dict(request=request,assignment=assignments[role],proposal=proposal,
                  verified_cards=dict(plan=card),grill_round=n,prior=previous,peers=current,
@@ -40,8 +49,15 @@ async def agree(worker,info,team,request,assignments,selection,key,remember=None
             for name in re.findall(r'\[skill:([a-z0-9-]{1,60})\]',val['checks']):
                 if name not in needs[role]:needs[role].append(name)
             votes.append(vote);current[role]={k:v[:900] for k,v in val.items()}
-            debate.submit(role,dict(val,checks=('Acordo' if vote else 'Objeção')+' · '+val['checks']))
-        await asyncio.to_thread(debate.publish)
+            if role!=lead:
+                status='Próximo · '+team[index+1][8:].title()
+            else:
+                status='Consenso' if all(votes) else 'Sem consenso nesta rodada'
+            checks=('Acordo' if vote else 'Objeção')+' · '+val['checks']
+            visible={k:v.replace('@','@'+chr(0x200b)) for k,v in val.items()}
+            checks=checks.replace('@','@'+chr(0x200b))
+            debate.submit(role,dict(visible,checks=checks+'\n\n**'+status+'**'))
+            await asyncio.to_thread(debate.publish)
         if all(votes):return dict(status='consenso',proposal=proposal,rounds=n,positions=current,needs=needs)
         previous={r:{k:v[:650] for k,v in pos.items()} for r,pos in current.items()}
         updated=val['output'].strip()

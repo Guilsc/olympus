@@ -62,8 +62,16 @@ class Coverage(unittest.TestCase):
     from persistence_assembly import open_persistence,profile_scope
     from agent.runtime_scope import bind_profile_scope
     team=['olympus-apollo','olympus-hephaestus'];seen=[];stages=[]
+    def feed():
+        with bind_profile_scope(home,hydrate_secrets=False),closing(open_persistence(profile_scope(home=home))) as reader:
+            events=hr.read_events(reader,**kw)['events']
+            return [e['payload'] for e in events if e['kind']=='message.member']
     class Worker:
         async def invoke(self,r,stage,prompt,**kw):
+            rows=feed()
+            assert [x['member_id'] for x in rows]==[p for _,p in seen]
+            assert all(x['thread_id']=='t_deadbeef' for x in rows)
+            if rows and r==team[-1]:assert 'Próximo · Hephaestus' in rows[-1]['text']
             assert 'EXCERPT_PRIVATE' not in prompt
             data=json.loads(prompt.split('INPUT_JSON:\n')[1]);n=data['grill_round'];seen.append((n,r));stages.append(stage)
             if r==team[-1]:assert team[0] in data['peers']
@@ -78,6 +86,9 @@ class Coverage(unittest.TestCase):
             info=dict(c.select_turns(hr.room_state(store,**kw),team),planning_card='t_deadbeef',initiative_id='oly-'+'a'*24)
         with patch.object(c,'HOST',home),patch.object(c,'grill',return_value='Test Grill'):
             summary=asyncio.run(g.agree(Worker(),info,team,'Pedido',{r:'Plano' for r in team},{team[0]:dict(skills=[dict(id='skill:tdd',excerpt='EXCERPT_PRIVATE')])},'initial'))
+        self.assertEqual(len(feed()),len(seen))
+        self.assertIn('Sem consenso nesta rodada' if stuck else 'Consenso',feed()[-1]['text'])
+        self.assertNotIn('EXCERPT_PRIVATE',str(feed()))
         self.assertEqual(summary['status'],'divergência pendente' if stuck else 'consenso')
         self.assertEqual(seen,[(i,r) for i in range(1,2 if stuck else 3) for r in team]);self.assertEqual(len(set(stages)),len(stages))
         self.assertEqual(summary['needs'][team[-1]],['tdd'])
