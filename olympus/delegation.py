@@ -138,7 +138,7 @@ async def coordinate(native, invoker, admission):
     planning, plan = await perform(planning, HERMES, 'plan',
         'Include the proposed solution approach in the lead assignment. Identify additional skills needed for each assignment, optionally with exact [skill:slug] references. Coordinate only. Never author the output. Return JSON with lead (specialist ID) '
         'and domains (object keyed by ALL six exact IDs). Each entry has reason (specific '
-        'text) and assignment (task text for every relevant domain, even a minor one, '
+        'text, aim for 120 characters, maximum 800) and assignment (concise plain string, aim for 350 characters, maximum 1500, for every relevant domain, even a minor one, '
         'or null only if irrelevant). For non-projects use only lead and domains. Assign the lead to integrate contributions and '
         'author the complete preview. Evaluate Apollo requirements/UAT, Athena research, '
         'Hestia personal context, Hephaestus engineering, Prometheus experimentation, '

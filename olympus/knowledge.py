@@ -141,7 +141,7 @@ def choose(profile,assignment,request='',lead=False,root=None):
     specific=[s for p,k,s in RULES if s and k in allowed and re.search(r'\b(?:'+p+')',work)]
     # Never give participants the lead's technical skills by default.
     secondary=[s for p,k,s in RULES if lead and s and k in allowed and re.search(r'\b(?:'+p+')',full)]
-    matches=list(dict.fromkeys(x for x in explicit+specific+secondary if (INDEX.get(x) in allowed or x in explicit) and x!=BASE.get(role,('',))[0]))
+    matches=list(dict.fromkeys(x for x in explicit+specific+secondary if (INDEX.get(x) in allowed or (x in explicit and x not in INDEX)) and x!=BASE.get(role,('',))[0]))
     matches.sort(key=lambda n:(n not in explicit,n not in promoted))
     ask=bool(re.search(r'\b(wiki|agentwikis|aigarage|fontes|pesquis\w*|research|documentacao)\b',work))
     if not lead and not ask and not explicit and not re.search(r'\b(implemente|implement|crie|escreva|produza|build|develop|desenvolva|defina|prepare|elabore|uat|prototip\w*)\b',work):return [],None,False

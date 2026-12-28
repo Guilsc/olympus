@@ -18,6 +18,15 @@ class Coverage(unittest.TestCase):
     self.assertEqual(set(selection),{'quality-guide','impeccable','diagnosing-bugs','codebase-design','tdd'})
     self.assertEqual(q,'python')
     self.assertNotIn('tdd',k.choose('olympus-apollo','Defina UAT','implemente testes',False)[0])
+ def test_explicit_skills_respect_known_domains(self):
+    with tempfile.TemporaryDirectory() as folder:
+        for role in k.BASE:
+            for skill,category in k.INDEX.items():
+                names,_,_=k.choose('olympus-'+role,'[skill:'+skill+']',root=Path(folder))
+                if category not in k.ALLOWED[role]:
+                    self.assertNotIn(skill,names)
+        self.assertIn('code-review',k.choose('olympus-hephaestus','[skill:code-review]',root=Path(folder))[0])
+        self.assertFalse(k.choose('olympus-hephaestus','[skill:code-review]','sem wiki',root=Path(folder))[0])
  def test_memory(self):
     with tempfile.TemporaryDirectory() as folder:
         root=Path(folder);skill={'skills':[dict(id='skill:tdd',revision='abc')]}
