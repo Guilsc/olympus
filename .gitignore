@@ -16,3 +16,18 @@ Desktop.ini
 *.temp
 *.swp
 *~
+
+# Python and local Olympus runtime state
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3-wal
+*.sqlite3-shm
+/output/
+/intake_profile.json

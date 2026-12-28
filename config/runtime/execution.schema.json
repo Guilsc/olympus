@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:olympus:execution:1.2",
+  "title": "Olympus host execution envelope, not a legacy role response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "mission_id", "task_id", "owner", "capability", "target", "mode", "payload", "requested_route"],
+  "properties": {
+    "schema_version": {"const": "1.2"},
+    "mission_id": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$"},
+    "task_id": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$"},
+    "owner": {"enum": ["professional_delivery_owner", "research_learning_owner", "personal_life_owner", "systems_automation_owner", "experimentation_owner", "creative_media_owner"]},
+    "capability": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$"},
+    "target": {"type": "string", "minLength": 1, "maxLength": 2048, "pattern": "\\S"},
+    "mode": {"enum": ["direct", "orchestrated"]},
+    "payload": {"type": "object", "description": "Finite JSON; runtime additionally limits its encoded UTF-8 size to 65536 bytes."},
+    "requested_route": {
+      "type": "object", "additionalProperties": false, "required": ["provider", "model"],
+      "properties": {
+        "provider": {"type": ["string", "null"], "minLength": 1, "maxLength": 256, "pattern": "\\S"},
+        "model": {"type": ["string", "null"], "minLength": 1, "maxLength": 256, "pattern": "\\S"}
+      }
+    }
+  }
+}

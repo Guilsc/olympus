@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.2",
+  "activation": "host_adapter_required",
+  "capabilities": [
+    {"id": "professional.business_prospecting", "classification": "domain", "owner": "professional_delivery_owner", "kind": "native_skill", "resource": "business-prospecting", "scope": "approved-professional-deliverable", "allowed_roles": ["professional_delivery_owner"]},
+    {"id": "research.web_search", "classification": "domain", "owner": "research_learning_owner", "kind": "native_tool", "resource": "web_search", "scope": "approved-evidence-query", "allowed_roles": ["research_learning_owner"]},
+    {"id": "personal.weekly_review", "classification": "domain", "owner": "personal_life_owner", "kind": "native_skill", "resource": "weekly-review-planning", "scope": "approved-personal-review", "allowed_roles": ["personal_life_owner"]},
+    {"id": "systems.terminal", "classification": "domain", "owner": "systems_automation_owner", "kind": "native_tool", "resource": "terminal", "scope": "approved-operation-only", "allowed_roles": ["systems_automation_owner"]},
+    {"id": "experimentation.prototype", "classification": "domain", "owner": "experimentation_owner", "kind": "native_skill", "resource": "prototype", "scope": "approved-isolated-experiment", "allowed_roles": ["experimentation_owner"]},
+    {"id": "creative.text_to_speech", "classification": "domain", "owner": "creative_media_owner", "kind": "native_tool", "resource": "text_to_speech", "scope": "approved-media-deliverable", "allowed_roles": ["creative_media_owner"]},
+    {"id": "research.analysis", "classification": "domain", "owner": "research_learning_owner", "kind": "runtime_adapter", "resource": "olympus.hermes_runtime.research_analysis", "scope": "host-approved-tool-free-analysis", "allowed_roles": ["research_learning_owner"]},
+    {"id": "professional.brief", "classification": "domain", "owner": "professional_delivery_owner", "kind": "runtime_adapter", "resource": "olympus.hermes_runtime.professional_brief", "scope": "host-approved-tool-free-brief", "allowed_roles": ["professional_delivery_owner"]},
+    {"id": "foundation.read_file", "classification": "foundation", "owner": null, "kind": "native_tool", "resource": "read_file", "scope": "mission-artifacts-only", "allowed_roles": ["governor", "orchestrator", "professional_delivery_owner", "research_learning_owner", "personal_life_owner", "systems_automation_owner", "experimentation_owner", "creative_media_owner"]}
+  ]
+}

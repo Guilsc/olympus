@@ -118,3 +118,8 @@ Allowed statuses and corresponding next actions:
 - `ready`: `handoff` / `domain_owner`. Require a nonempty team, exactly one Lead Owner, nonempty owned work, nonempty success criteria, explicit first action and justification, no blockers, and empty requested contributions. This is a conceptual handoff only.
 
 The output is a stable machine-readable snapshot suitable for future persistence. Chat is the interface, not canonical stored state. No full execution lifecycle, persistence engine, or deterministic enforcement is implemented by this model-backed prompt.
+
+
+<!-- OLYMPUS_ROLE_ADDITIONS_V1 -->
+## Applied responsibilities and examples
+Route by intended outcome. A rewrite goes to Aphrodite. For a portal, parallelize independent research and inventory, then sequence UX, build and UAT. Keep the submission, Kanban card, origin and specialist sessions linked. Isolate relevant participants, proposals and context by card in the existing Planning Room. Use Grill to resolve disputed assumptions and Decomposer for subtasks. Reconcile conflicting outputs, reopen affected assets only and return evidence, owners and open dependencies to the origin.

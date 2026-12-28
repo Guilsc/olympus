@@ -1,0 +1,29 @@
+{
+  "evidence_kind": "historical_bootstrap_readback_before_scoped_provider_authorization",
+  "superseded_for_current_auth_state_by": "scoped-provider-auth.json",
+  "hermes": {"version": "0.22.7", "reported_upstream": "b200f5bc", "install": "docker", "upgraded_in_this_run": false, "service_restarted": false},
+  "profiles": [
+    {"name": "olympus-zeus", "canonical_role": "governor", "files_readback": "passed", "scoped_provider_credential_available": false},
+    {"name": "olympus-hermes", "canonical_role": "orchestrator", "files_readback": "passed", "scoped_provider_credential_available": false},
+    {"name": "olympus-apollo", "canonical_role": "professional_delivery_owner", "files_readback": "passed", "scoped_provider_credential_available": false},
+    {"name": "olympus-athena", "canonical_role": "research_learning_owner", "files_readback": "passed", "scoped_provider_credential_available": false},
+    {"name": "olympus-hestia", "canonical_role": "personal_life_owner", "files_readback": "passed", "scoped_provider_credential_available": false},
+    {"name": "olympus-hephaestus", "canonical_role": "systems_automation_owner", "files_readback": "passed", "scoped_provider_credential_available": false},
+    {"name": "olympus-prometheus", "canonical_role": "experimentation_owner", "files_readback": "passed", "scoped_provider_credential_available": false},
+    {"name": "olympus-aphrodite", "canonical_role": "creative_media_owner", "files_readback": "passed", "scoped_provider_credential_available": false}
+  ],
+  "effective_toolsets_on_every_profile": {"cli": [], "telegram": [], "api_server": []},
+  "selected_provider": "custom:omniroute-vps",
+  "requested_route": "free-auto",
+  "provider_endpoint_transport": "https",
+  "provider_credential_representation": "native key_env reference only; no credential copied",
+  "native_resolution_probe": {"profile": "olympus-zeus", "result": "refused", "error_type": "AuthError", "model_request_sent": false},
+  "advanced_delegation": {"profile_scope": "olympus-hermes", "version": "1.0.0", "requires_hermes": ">=0.22.5", "source_commit": "e404b6816b20237a82f6fbe2749b5a576cf75dba", "installed": true, "enabled": true, "backend": "profile_routes", "owner_routes": 6, "native_delegate_tool_enabled": false},
+  "credential_files_cloned": false,
+  "dedicated_profile_gateway_pids_found": false,
+  "live_model_mission": "not_started",
+  "live_kanban_calls": "not_started",
+  "telegram_route_activation": "not_started",
+  "paid_route_authority": "not_established",
+  "limitations": "Configuration and scoped readiness evidence only. Does not establish model execution, native grant enforcement, board integration, Telegram delivery or production readiness."
+}

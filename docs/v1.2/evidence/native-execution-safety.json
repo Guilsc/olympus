@@ -1,0 +1,24 @@
+{
+  "evidence_kind": "verified_installed_source_execution_safety_gate",
+  "hermes_version": "0.22.7",
+  "provider_authentication": "passed; see scoped-provider-auth.json",
+  "real_mission_authorized_to_start": false,
+  "production_verifier": "deny; no permissive callback installed",
+  "findings": {
+    "ordinary_api_attempt_limit": {"key": "agent.api_max_retries", "minimum": 1, "does_not_cover_all_recovery": true, "source": "agent/agent_init.py:1340-1345; agent/turn_api_error.py:145-152"},
+    "post_exhaustion_recovery": {"key": "agent.auto_recovery_cycles", "zero_disables_only_this_ladder": true, "source": "agent/agent_init.py:1346-1351"},
+    "empty_response_retry_off_switch_verified": false,
+    "primary_sdk_default_max_retries": {"value": 0, "source": "agent/agent_runtime_helpers.py:2032-2040", "not_a_verified_yaml_key": true},
+    "hard_native_worker_deadline_established": false,
+    "pre_tool_hook_outer_failure": {"behavior": "fail_open", "source": "agent/tool_executor.py:661-675"},
+    "proxy_no_retry_and_nonpaid_inference_policy": "not_established"
+  },
+  "native_budget_config_changed": false,
+  "native_tool_permissions_changed": false,
+  "model_generation_requests_in_review": 0,
+  "additional_http_requests_in_review": 0,
+  "gateway_or_container_restarted": false,
+  "production_kanban_writes": false,
+  "telegram_changes": false,
+  "next_action": "Select and validate a strict isolated/native-supported execution correction, or explicitly decide a changed safety contract; do not start the real pilot with current unsatisfied guarantees."
+}

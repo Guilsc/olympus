@@ -1,78 +1,111 @@
 # Olympus
 
-**Explicit ownership for governed AI teams.**
+[![Repository checks](https://github.com/Guilsc/olympus/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Guilsc/olympus/actions/workflows/validate.yml)
+[![License MIT](https://img.shields.io/badge/license-MIT-2d3142)](LICENSE)
 
-Olympus defines a theme-independent operating model for AI collaboration: governance admits work, orchestration coordinates it, and accountable Domain Owners produce bounded results.
+**Olympus gives a team of Hermes agents a shared Kanban board, a named owner for each result and a human decision before delivery.**
 
-> **Status: architectural foundation, not a production agent runtime.** This repository contains declarative role contracts, documented boundaries, and historical host-side validation evidence. Cloning it does not start agents or provision services. External contributions are currently paused.
+Imagine asking for a change to a customer portal. Apollo defines what a customer should be able to do. Hephaestus prepares the change and its tests. If the interface needs work, Aphrodite contributes a design. You get one preview in the conversation where you asked, with the checks and unresolved questions alongside it.
 
-## Why it exists
+[Try it locally](#try-it-locally) · [Meet the team](#meet-the-team) · [Trace a request](docs/team/README.md) · [Connect Hermes](docs/team/RUNBOOKS.md) · [Changes](CHANGELOG.md)
 
-An assistant should not silently become the owner, reviewer, memory store, and approval authority for every task. Olympus makes those responsibilities explicit:
+![Hermes Core can continue directly or route through Zeus and Olympus Hermes to one lead among six specialists](docs/assets/architecture.svg)
 
-- **Governor:** decides whether an initiative can proceed, must stop, or needs clarification.
-- **Orchestrator:** establishes ownership, dependencies, readiness, and the bounded handoff.
-- **Domain Owner:** remains accountable for one outcome domain and returns evidence-backed work.
-- **Human approval:** remains separate from producing, reviewing, and releasing an artifact.
+## Choose who handles a request
 
-## Architecture
+Hermes Core hosts the projects and receives the request. **Olympus Hermes** is a separate profile that coordinates the team once Zeus admits an initiative. In an integrated owner session, use an explicit prefix to choose a route.
 
-![Conceptual governor, orchestrator, and six domain-owner contracts](docs/assets/architecture.svg)
-
-This is a role-contract tree, not a claim that this repository runs six autonomous services. The SVG is the editable source.
-
-
-This is a responsibility model, not proof of runtime dispatch. Greek names are replaceable aliases; canonical roles and Domain identifiers define authority.
-
-## Available contracts
-
-| Domain | Canonical Owner |
+| Message | What happens |
 | --- | --- |
-| `professional_delivery` | `professional_delivery_owner` |
-| `research_learning` | `research_learning_owner` |
-| `personal_life` | `personal_life_owner` |
-| `systems_automation` | `systems_automation_owner` |
-| `experimentation` | `experimentation_owner` |
-| `creative_media` | `creative_media_owner` |
+| `Core: summarize this design` | The native Hermes session handles the request directly. |
+| `Olympus: create a project to validate CSV imports` | Zeus checks the request. If admitted, Olympus Hermes plans the work. |
+| `Equipe Olympus` | Shows the team and its responsibilities without launching a task. |
+| `Crie um guia de importação` | An unassigned work request can prompt a choice. Reply `Core` or `Olympus` in that conversation. |
 
-Availability means a declarative definition, not a persistent instance. Foundation Contract v0.1 is the architectural baseline. Durable memory, capability execution, production dispatch, persistent agents, and release automation are not implemented by this repository.
+The router keeps the pending choice for up to 24 hours. It creates no card while waiting. A continuation stays with its initiative. Approval applies to the specific preview under review.
 
-## Explore locally
+## Meet the team
+
+Eight profiles share a workflow. Six belong to the **Planning Room**. Zeus and Olympus Hermes stay outside the room so that admission, coordination and specialist work remain distinct.
+
+| Profile | Accountable for | Example |
+| --- | --- | --- |
+| [Zeus](config/governor.md) | Scope, authority and admission | Separate a request to draft a release from permission to publish it. |
+| [Olympus Hermes](config/orchestrator.md) | Lead selection, dependencies and handoffs | Assign an API rollout to engineering and request acceptance criteria from Apollo. |
+| [Apollo](config/domain_owners/professional_delivery.md) | Business outcomes, requirements and UAT | Specify how a duplicate import should be reported. |
+| [Athena](config/domain_owners/research_learning.md) | Research and evidence | Compare conflicting sources and identify what is still unknown. |
+| [Hephaestus](config/domain_owners/systems_automation.md) | Software, infrastructure and automation | Implement a migration with regression tests and a rollback path. |
+| [Aphrodite](config/domain_owners/creative_media.md) | Design, content and media | Design the error state and write the recovery instructions. |
+| [Hestia](config/domain_owners/personal_life.md) | Personal planning and routines | Build a travel plan around time, budget and accessibility. |
+| [Prometheus](config/domain_owners/experimentation.md) | Experiments and uncertainty | Compare two approaches with a measurable stopping rule. |
+
+The [role directory](OLYMPUS_ROLE_DIRECTORY.md) explains the boundaries. The [machine-readable registry](config/team/roles.json) defines the roles. A profile name grants no permissions by itself.
+
+## From request to review
+
+![Kanban follows admission, planning, a solo or team contribution, a preview, the user decision and a return to the originating chat](docs/assets/workflow.svg)
+
+**Kanban holds the execution state.** The chat records the interaction. Each participating profile can resume its own session for the same initiative. The planning card identifies the discussion thread inside the permanent room.
+
+- **One specialist** works in the assigned session. No group discussion is needed.
+- **Multiple specialists** challenge the proposal in Grill rounds. The lead responds to objections. A repeated proposal or elapsed time guard leaves unresolved disagreement visible in the preview.
+- **Software projects** use the native Decomposer. Hephaestus leads, Apollo covers acceptance, and the lead task depends on the contributors.
+- **Review** supports a direct response, a file, a new project or a proposed change to an existing project. Approve, request a revision or reject. An existing file that changed after preview requires a fresh review.
+
+[Read the state transitions](docs/team/README.md) · [Inspect the room contract](docs/team/PLANNING_ROOM.md) · [Review the approval bridge](olympus/approval_bridge.py)
+
+## Skills and knowledge
+
+![Role focus, assignment-specific skill selection, lightweight Grill turns and prioritization after four distinct initiatives](docs/assets/knowledge.svg)
+
+Each profile starts with a short role focus. The planner selects relevant skills for the assignment. The Wiki adapter checks the primary knowledge source and can consult AgentWikis for public topics. Review turns see skill identifiers, keeping full excerpts out of the debate. Specialists can request additional skills before production.
+
+The selector shares an 8,000-character excerpt budget across matches without a fixed skill count. Four distinct initiatives with recorded use can raise a matching skill in that profile’s ranking. This does not install a package or expand access. See [knowledge selection](olympus/knowledge.py) and [the runtime boundaries](CURRENT_OPERATING_MODE.md).
+
+## Try it locally
+
+Use Linux and Python 3.13. This example uses the local planning ledger and runs without account credentials, model calls or a gateway.
 
 ```bash
 git clone https://github.com/Guilsc/olympus.git
 cd olympus
 python3 -m unittest discover -s tests -v
+python3 -m olympus registry
 ```
 
-Python 3.10+ is sufficient for the dependency-free repository checks. They check contract identities, Domain/Owner/theme alignment, local documentation links, and JSON syntax. They do **not** call a provider, rerun historical model evaluations, verify external permissions, or establish runtime readiness.
+Plan a small business research task and inspect its participants.
 
-Start with the [foundation overview](docs/foundation.md), [Constitution](docs/CONSTITUTION.md), and [architecture](docs/architecture.md). Review the [Governor](docs/governor.md), [Orchestrator](docs/orchestrator.md), [Domains](docs/domains.md), and [Domain Owner](docs/domain-owner.md) before adapting any prompt.
+```bash
+demo=$(mktemp -d)
+printf '%s\n' 'Identify potential partners and check the evidence for each.' > "$demo/request.txt"
+python3 -m olympus plan \
+  --ledger "$demo/missions.sqlite3" \
+  --source-id partner-research-01 \
+  --intent-file "$demo/request.txt" \
+  --lead-owner professional_delivery_owner \
+  --capability professional.business_prospecting \
+  --capability research.web_search
+```
 
-## Project structure
+The JSON reports `native_execution_active: false`. Repeat the same command with the same source ID to read the same plan. The ledger is a local demonstration. A connected installation uses native Hermes Kanban.
 
-| Path | Purpose |
+## Repository map
+
+| Start here | What to inspect |
 | --- | --- |
-| `config/governor.md`, `config/orchestrator.md` | Canonical role contracts |
-| `config/domains/`, `config/domain_owners/` | Outcome ownership and bound role contracts |
-| `config/theme.yaml` | Replaceable presentation aliases |
-| `docs/validation/`, `docs/fixtures/` | Historical evidence and bounded scenarios |
-| `.agents/skills/` | Explicit host-side validation procedure |
-| `tests/` | Offline repository integrity checks |
-| `.github/` | Review ownership and validation workflow |
+| [Routing](olympus/execution_choice.py) · [Chat](olympus/chat_router.py) | Owner input, pending choices, duplicates and revisions |
+| [Admission](olympus/team_workflow.py) · [Delegation](olympus/delegation.py) | Blocked intake, verified receipts, assignments and previews |
+| [Room](olympus/council.py) · [Grill](olympus/deliberation.py) | Membership, decomposition, turns and disagreement |
+| [Sessions](olympus/session_book.py) · [Approvals](olympus/approval_bridge.py) | Resumption and review across chat and Kanban |
+| [Team policy](config/team/policy.json) · [Operator guide](docs/team/RUNBOOKS.md) | Permissions, deployment prerequisites and recovery |
+| [Tests](tests/) · [CI](.github/workflows/validate.yml) | Offline checks and host-specific fixtures |
 
-Historical evidence is not canonical live state. Keep retained failure records and prompt hashes intact; a later documentation edit does not retroactively validate a changed prompt. Native model-backed validation requires its own explicit authorization and configured host.
+## Deployment status
 
-## Roadmap and boundaries
+The current integration targets Hermes Agent 1.1.1. The Python modules implement an owner-initiated workflow. The gateway hook, authenticated profiles, native board, persistent room and knowledge service belong to the host. GitHub Actions validates the repository. Cloning or pushing this repository does not provision a server or authorize background execution.
 
-The [proposed next block](docs/block-2.1-plan.md) describes a possible bounded dispatcher. It is a proposal, not implementation authorization. Review [end-to-end validation](docs/block-1.5.md) and [sequential expansion](docs/realm-expansion.md) before extending the architecture.
+Start with the [current operating mode](CURRENT_OPERATING_MODE.md). The [foundation](docs/foundation.md), [architecture history](docs/architecture.md) and [earlier validation records](docs/validation/) explain previous milestones.
 
-No package installation, container deployment, credential synchronization, or production activation is part of the quick start.
+## Project policies
 
-## Contributing, security, and releases
-
-External issues, pull requests, and review requests remain paused; see [CONTRIBUTING.md](CONTRIBUTING.md). Report security concerns privately following [SECURITY.md](SECURITY.md).
-
-There is no published application package or supported runtime release to install. The source is licensed under the [MIT License](LICENSE); public visibility is not a license grant. GitHub computes its Languages panel from tracked files, not documentation claims.
-
-[Public project overview](https://guilhermecosta.tech/projects/olympus)
+External contributions are currently paused. See [contributing](CONTRIBUTING.md), [private security reporting](SECURITY.md) and the [MIT license](LICENSE).

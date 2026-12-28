@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="480" viewBox="0 0 1080 480" role="img" aria-labelledby="title desc"><title id="title">Skill selection and learning</title><desc id="desc">Role guidance is always small. The planner chooses relevant skills. Review rounds use skill names. Four distinct initiatives can move a matching skill higher in future selections.</desc><rect width="1080" height="480" rx="16" fill="#2d3142"/>
+<text x="44" y="44" font-family="Geist Mono, DejaVu Sans Mono, monospace" font-size="17" font-weight="400" fill="#ff9966" text-anchor="start">OLYMPUS   /   KNOWLEDGE</text>
+<text x="1036" y="44" font-family="Geist Mono, DejaVu Sans Mono, monospace" font-size="17" font-weight="400" fill="#c4c8d3" text-anchor="end">03   /   03</text>
+<text x="44" y="108" font-family="Georgia, DejaVu Serif, serif" font-size="43" font-weight="400" fill="#f5f5f5" text-anchor="start">What enters a specialist’s context?</text>
+<path d="M44 140 H1036" stroke="#646979" stroke-width="1.5" fill="none" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="44" y="187" font-family="Geist Mono, DejaVu Sans Mono, monospace" font-size="17" font-weight="400" fill="#c4c8d3" text-anchor="start">01</text>
+<text x="44" y="226" font-family="Georgia, DejaVu Serif, serif" font-size="29" font-weight="400" fill="#f5f5f5" text-anchor="start">Role</text>
+<text x="44" y="266" font-family="Geist, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#c4c8d3" text-anchor="start">One default focus</text>
+<text x="44" y="296" font-family="Geist, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#c4c8d3" text-anchor="start">per profile.</text>
+<text x="376" y="187" font-family="Geist Mono, DejaVu Sans Mono, monospace" font-size="17" font-weight="400" fill="#c4c8d3" text-anchor="start">02</text>
+<text x="376" y="226" font-family="Georgia, DejaVu Serif, serif" font-size="29" font-weight="400" fill="#f5f5f5" text-anchor="start">Assignment</text>
+<text x="376" y="266" font-family="Geist, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#c4c8d3" text-anchor="start">Select matching skills</text>
+<text x="376" y="296" font-family="Geist, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#c4c8d3" text-anchor="start">and Wiki references.</text>
+<text x="724" y="187" font-family="Geist Mono, DejaVu Sans Mono, monospace" font-size="17" font-weight="400" fill="#c4c8d3" text-anchor="start">03</text>
+<text x="724" y="226" font-family="Georgia, DejaVu Serif, serif" font-size="29" font-weight="400" fill="#f5f5f5" text-anchor="start">Grill</text>
+<text x="724" y="266" font-family="Geist, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#c4c8d3" text-anchor="start">Review by skill ID.</text>
+<text x="724" y="296" font-family="Geist, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#c4c8d3" text-anchor="start">Request any gaps.</text>
+<path d="M304 216 h40 l-9 -7 m9 7 l-9 7" stroke="#c4c8d3" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linejoin="round"/>
+<path d="M650 216 h40 l-9 -7 m9 7 l-9 7" stroke="#c4c8d3" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linejoin="round"/>
+<path d="M44 338 H1036" stroke="#646979" stroke-width="1.5" fill="none" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="44" y="383" font-family="Georgia, DejaVu Serif, serif" font-size="42" font-weight="400" fill="#ff9966" text-anchor="start">4+</text>
+<text x="136" y="377" font-family="Geist, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#f5f5f5" text-anchor="start">distinct initiatives with recorded use for the same profile and skill</text>
+<text x="136" y="414" font-family="Geist, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#c4c8d3" text-anchor="start">Matching skills move up in future selections. Installation stays manual.</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="684" viewBox="0 0 1080 684" role="img" aria-labelledby="title desc"><title id="title">From intake to approval</title><desc id="desc">A request is admitted, planned and assigned. One specialist works directly. Multiple specialists deliberate in the Planning Room. The lead returns a versioned preview. The user can revise, reject or approve it.</desc><rect width="1080" height="684" rx="16" fill="#2d3142"/>
+<text x="44" y="44" font-family="Geist Mono, DejaVu Sans Mono, monospace" font-size="17" font-weight="400" fill="#ff9966" text-anchor="start">OLYMPUS   /   NATIVE KANBAN</text>
+<text x="1036" y="44" font-family="Geist Mono, DejaVu Sans Mono, monospace" font-size="17" font-weight="400" fill="#c4c8d3" text-anchor="end">02   /   03</text>
+<text x="44" y="108" font-family="Georgia, DejaVu Serif, serif" font-size="43" font-weight="400" fill="#f5f5f5" text-anchor="start">One initiative, one decision trail</text>
+<path d="M44 140 H1036" stroke="#646979" stroke-width="1.5" fill="none" stroke-dasharray="none" stroke-linejoin="round"/>
+<path d="M76 186 V610" stroke="#646979" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="76" cy="185" r="7" fill="#c4c8d3"/>
+<text x="104" y="192" font-family="Geist, DejaVu Sans, sans-serif" font-size="23" font-weight="600" fill="#f5f5f5" text-anchor="start">Admission</text>
+<text x="328" y="192" font-family="Geist, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#c4c8d3" text-anchor="start">Zeus checks scope, authority and acceptance.</text>
+<circle cx="76" cy="263" r="7" fill="#c4c8d3"/>
+<text x="104" y="270" font-family="Geist, DejaVu Sans, sans-serif" font-size="23" font-weight="600" fill="#f5f5f5" text-anchor="start">Plan</text>
+<text x="328" y="270" font-family="Geist, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#c4c8d3" text-anchor="start">Hermes records the lead and assignments.</text>
+<circle cx="76" cy="345" r="7" fill="#c4c8d3"/>
+<text x="104" y="352" font-family="Geist, DejaVu Sans, sans-serif" font-size="23" font-weight="600" fill="#f5f5f5" text-anchor="start">Contributions</text>
+<circle cx="76" cy="475" r="7" fill="#c4c8d3"/>
+<text x="104" y="482" font-family="Geist, DejaVu Sans, sans-serif" font-size="23" font-weight="600" fill="#f5f5f5" text-anchor="start">Preview</text>
+<text x="328" y="482" font-family="Geist, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#c4c8d3" text-anchor="start">The lead combines the output, checks and limitations.</text>
+<circle cx="76" cy="551" r="7" fill="#ff9966"/>
+<text x="104" y="558" font-family="Geist, DejaVu Sans, sans-serif" font-size="23" font-weight="600" fill="#ff9966" text-anchor="start">Your decision</text>
+<text x="328" y="558" font-family="Geist, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#c4c8d3" text-anchor="start">Approve this version, revise it or reject it.</text>
+<circle cx="76" cy="619" r="7" fill="#c4c8d3"/>
+<text x="104" y="626" font-family="Geist, DejaVu Sans, sans-serif" font-size="23" font-weight="600" fill="#f5f5f5" text-anchor="start">Return</text>
+<text x="328" y="626" font-family="Geist, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#c4c8d3" text-anchor="start">Report the result in the original conversation.</text>
+<path d="M328 310 H1036 M328 438 H1036 M608 328 V420" stroke="#646979" stroke-width="1.5" fill="none" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="328" y="348" font-family="Geist Mono, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" fill="#c4c8d3" text-anchor="start">ONE SPECIALIST</text>
+<text x="328" y="386" font-family="Geist, DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#f5f5f5" text-anchor="start">Use the assigned</text>
+<text x="328" y="413" font-family="Geist, DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#f5f5f5" text-anchor="start">profile session.</text>
+<text x="644" y="348" font-family="Geist Mono, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" fill="#ff9966" text-anchor="start">MULTIPLE SPECIALISTS</text>
+<text x="644" y="386" font-family="Geist, DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#f5f5f5" text-anchor="start">Grill the proposal in the room.</text>
+<text x="644" y="413" font-family="Geist, DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#f5f5f5" text-anchor="start">Record unresolved objections.</text>
+<path d="M872 548 H1008 V476 H944 M954 469 L944 476 L954 483" stroke="#c4c8d3" stroke-width="1.6" fill="none" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<text x="990" y="520" font-family="Geist Mono, DejaVu Sans Mono, monospace" font-size="16" font-weight="400" fill="#c4c8d3" text-anchor="end">revise</text>
+</svg>
