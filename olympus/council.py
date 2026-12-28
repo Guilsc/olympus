@@ -1,4 +1,5 @@
 """Native Hermes room discussion and Kanban decomposition within existing turn budgets."""
+import asyncio
 import hashlib
 import json
 from pathlib import Path
@@ -11,7 +12,7 @@ async def connection():
     from hermes_cli.gateway_client import connect_gateway
     from agent.runtime_scope import bind_profile_scope
     with bind_profile_scope(HOST,hydrate_secrets=False):
-        endpoint=discover_gateway_endpoint(HOST)
+        endpoint=await asyncio.to_thread(discover_gateway_endpoint,HOST)
         if endpoint.state!='ready':raise RuntimeError('Native host unavailable')
         async with connect_gateway(endpoint=endpoint.endpoint) as client:
             yield client
