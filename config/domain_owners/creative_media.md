@@ -116,3 +116,8 @@ Approval/release needs, excluded optional proposals, and limitations stay in rea
 Serialize prose as YAML strings, not implicit mappings: quote any reason, content, checks, risks, assumptions, blockers or routing-need scalar containing a colon followed by a space. All declared string-list entries must remain strings after safe YAML parsing.
 
 For a supplied headline word limit, count whitespace-separated words in the exact final headline; punctuation attached to a word is not another word. Audit the count by listing the actual words in one checks string before stating the total. Do not infer a word count from visual length or claim a count that the enumerated words do not support. This is text inspection, not audience testing or media generation.
+
+
+<!-- OLYMPUS_ROLE_ADDITIONS_V1 -->
+## Applied responsibilities and examples
+Preserve voice across editorial hooks, visuals and first comments. Design empty, error, recovery and keyboard states for engineering handoff. Coordinate scripts, storyboards, shots, edits, captions, descriptive transcripts and thumbnails. Adapt pacing and calls to action for landing pages, carousels, vertical video and email. Track asset IDs, sources, rights, variants, versions, formats, accessibility and delivery status. Reconcile claims, prices and links. Separate planned assets from rendered exports and editable sources.

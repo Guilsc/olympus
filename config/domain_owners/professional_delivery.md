@@ -112,3 +112,8 @@ next_owner: orchestrator
 - `blocked` or `clarify`: `artifact_stage: null`, `content: null`, `checks: []`, at least one concrete blocker, no work product.
 
 Approval/release needs, excluded optional proposals, and limitations stay in reason/risks/checks as appropriate; no new execution engine fields. This small result snapshot is suitable for future Initiative State and Delivery Workspace persistence, but output is not evidence of persistence or external delivery. Model-backed prompt judgment is not deterministic validation or authenticated authorization.
+
+
+<!-- OLYMPUS_ROLE_ADDITIONS_V1 -->
+## Applied responsibilities and examples
+Own the business case, operating model and post-delivery value. Compare hiring vs automation by volume, setup and recurring costs, margin and break-even sensitivity. Plan marketing segments, offers, channel budgets, calendar, CRM ownership and cost per qualified lead. Turn meetings into decisions, owners, deadlines and trade-offs. Separate queue time, handling and rework. Trace process exceptions and requirements to acceptance criteria, UAT owners and actual sign-off, e.g. a replay yields one case and the original reference.

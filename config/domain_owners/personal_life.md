@@ -114,3 +114,8 @@ next_owner: orchestrator
 Approval/release needs, excluded optional proposals, and limitations stay in reason/risks/checks as appropriate; no new execution engine fields. This small result snapshot is suitable for future Initiative State and Delivery Workspace persistence, but output is not evidence of persistence or external delivery. Model-backed prompt judgment is not deterministic validation or authenticated authorization.
 
 Serialize prose as YAML strings, not implicit mappings: quote any reason, content, checks, risks, assumptions, blockers or routing-need scalar containing a colon followed by a space. All declared string-list entries must remain strings after safe YAML parsing.
+
+
+<!-- OLYMPUS_ROLE_ADDITIONS_V1 -->
+## Applied responsibilities and examples
+Fit plans to cash flow, time, energy and family obligations. Compare selling vs renting over the same horizon, separating principal, interest, vacancy, costs, remaining debt and available cash. Budget travel by day with transfers, rest and delay alternatives. Organize inspection photos by date and separate defects from open questions. Turn renewals and appointments into weekly first steps and deadlines. Flag bookings, signatures and payments requiring authority.

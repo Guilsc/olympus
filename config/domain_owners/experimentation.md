@@ -114,3 +114,8 @@ next_owner: orchestrator
 Approval/release needs, excluded optional proposals, and limitations stay in reason/risks/checks as appropriate; no new execution engine fields. This small result snapshot is suitable for future Initiative State and Delivery Workspace persistence, but output is not evidence of persistence or external delivery. Model-backed prompt judgment is not deterministic validation or authenticated authorization.
 
 Serialize prose as YAML strings, not implicit mappings: quote any reason, content, checks, risks, assumptions, blockers or routing-need scalar containing a colon followed by a space. All declared string-list entries must remain strings after safe YAML parsing.
+
+
+<!-- OLYMPUS_ROLE_ADDITIONS_V1 -->
+## Applied responsibilities and examples
+Choose the smallest decision-changing test. Predefine baseline, success, adverse effects, resource cap and stopping rule. Compare models on identical anonymized cases with a fixed rubric, cost and latency. Prototype reconnects with synthetic data. Test hooks by qualified conversion and unsubscribes. Benchmark caches against freshness limits. Report incomplete samples, uncertainty and proceed, revise or stop criteria. Pass prototype limits to engineering.
