@@ -96,7 +96,7 @@ class Existing(unittest.TestCase):
         from olympus import knowledge
         with patch.object(council,'room',room), patch.object(council,'grill',return_value='Grill'), patch.object(knowledge,'lookup',return_value={'skills':[]}), patch.object(council.Round,'publish') as public:
             result=asyncio.run(admit_and_plan(event,None,native=Board(),invoker=Worker(),delegate=True))
-            self.assertEqual(public.call_count,2)  # agreement and contribution rounds
+            self.assertEqual(public.call_count,len(team)+1)  # each vote and one contribution round
         self.assertEqual(result['status'],'awaiting_user_approval')
         self.assertEqual(self.file.read_text(),'x = 1\n')
         result.update(request=event['request'],version=self.r['version'])
