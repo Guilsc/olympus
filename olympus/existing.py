@@ -111,7 +111,8 @@ def replace(path,data,mode):
 
 def apply(record,root):
     if not re.fullmatch('oly-[0-9a-f]{24}',record['initiative_id']):raise ValueError('Invalid id')
-    if digest(record['preview'].encode())[:12]!=record['version']:raise ValueError('Invalid version')
+    from .internal_review import version
+    if version(record)!=record['version']:raise ValueError('Invalid version')
     base,edits=validate(record)
     journal=root/'changes'/record['initiative_id']/record['version']
     journal.mkdir(mode=0o700,parents=True,exist_ok=True)

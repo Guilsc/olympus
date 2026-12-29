@@ -64,6 +64,8 @@ class LiveTeam:
     def review(self,r):
         from .chat_router import ROOT
         from .approval_bridge import render,card_title
+        from .internal_review import require_ready
+        require_ready(r,ROOT)
         with self.open() as c:
             key='oly-review:'+r['initiative_id']+':'+r['version']
             row=c.execute('select id from tasks where idempotency_key=?',(key,)).fetchone()

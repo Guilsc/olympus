@@ -61,6 +61,8 @@ def register(r,root,catalog=CATALOG):
 
 
 def render(r,root):
+    from .internal_review import require_ready
+    if 'review_context' in r or 'acceptance' in r:require_ready(r,root)
     return review(dict(r,destination=destination(r,root)))
 
 
@@ -106,7 +108,9 @@ def validate_card(r,root,board,allow_done=False):
     from .live_team import db
     from .delegation import DOMAINS
     if r['lead'] not in DOMAINS or r['lead'] not in r['specialist_cards']:raise ValueError('Autoria inválida')
-    if hashlib.sha256(r['preview'].encode()).hexdigest()[:12]!=r['version']:raise ValueError('Versão divergente')
+    from .internal_review import version,require_ready
+    require_ready(r,root)
+    if version(r)!=r['version']:raise ValueError('Versão divergente')
     with board.open() as c:
         t=db.get_task(c,r['review_card'])
         if not t or not managed(c,t.id) or t.idempotency_key!='oly-review:'+r['initiative_id']+':'+r['version']:
@@ -146,7 +150,7 @@ def settle(r,folder,root,board,action,via,catalog=CATALOG):
     return result
 
 
-def on_card(tid,action,version=None,*,root=None,board=None,catalog=CATALOG):
+def on_card(tid,action,version=None,*,root=None,board=None,catalog=CATALOG,feedback=None):
     from .chat_router import ROOT,display
     from .live_team import LiveTeam
     root=ROOT if root is None else root
@@ -163,6 +167,9 @@ def on_card(tid,action,version=None,*,root=None,board=None,catalog=CATALOG):
         r=json.loads(path.read_text())
         if r.get('review_card')!=tid or (version and r.get('version')!=version):raise ValueError('Versão expirada')
         session_path(r,folder)
+        if r.get('acceptance') and r['status']=='awaiting_user_approval' and action in ('adjust','reject'):
+            from .internal_review import card_action
+            return card_action(r,folder,root,board,action,feedback,lock)
         if r['status']=='awaiting_user_approval':r=settle(r,folder,root,board,action,'Kanban',catalog)
         elif r.get('decision')!=action:raise ValueError('Decisão já registrada')
         if r.get('decision_channel')=='Kanban':

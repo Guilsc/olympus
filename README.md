@@ -3,11 +3,11 @@
 [![Repository checks](https://github.com/Guilsc/olympus/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Guilsc/olympus/actions/workflows/validate.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-2d3142)](LICENSE)
 
-**Olympus gives a team of Hermes agents a shared Kanban board, a named owner for each result and a human decision before delivery.**
+**Olympus coordinates eight Hermes profiles around one request. The team checks its work before you decide whether to accept it.**
 
-Imagine asking for a change to a customer portal. Apollo defines what a customer should be able to do. Hephaestus prepares the change and its tests. If the interface needs work, Aphrodite contributes a design. You get one preview in the conversation where you asked, with the checks and unresolved questions alongside it.
+Ask for a CSV importer that flags duplicate rows. Apollo defines what counts as a duplicate, Hephaestus builds the importer and Aphrodite writes the error message. If the draft misses the row number, the reviewers send it back to the team. You see the corrected version and its checks in the conversation where you asked.
 
-[Try it locally](#try-it-locally) · [Meet the team](#meet-the-team) · [Trace a request](docs/team/README.md) · [Connect Hermes](docs/team/RUNBOOKS.md) · [Changes](CHANGELOG.md)
+[Try it locally](#try-it-locally) · [Meet the team](#meet-the-team) · [Review a result](#your-final-decision) · [Connect Hermes](docs/team/RUNBOOKS.md) · [Changes](CHANGELOG.md)
 
 ![Hermes Core can continue directly or route through Zeus and Olympus Hermes to one lead among six specialists](docs/assets/architecture.svg)
 
@@ -43,23 +43,39 @@ The [role directory](OLYMPUS_ROLE_DIRECTORY.md) explains the boundaries. The [ma
 
 ## From request to review
 
-![Kanban follows admission, planning, a solo or team contribution, a preview, the user decision and a return to the originating chat](docs/assets/workflow.svg)
+![Zeus admits the request, Hermes assigns specialists and two reviewers check the work before the requester decides.](docs/assets/workflow.svg)
 
-**Kanban holds the execution state.** The chat records the interaction. Each participating profile can resume its own session for the same initiative. The planning card identifies the discussion thread inside the permanent room.
+**Kanban tracks the work.** Each participating profile reuses its session for the initiative. The planning card identifies the discussion thread in the permanent room.
 
-- **One specialist** works in the assigned session. No group discussion is needed.
-- **Multiple specialists** challenge the proposal in Grill rounds. The lead responds to objections. A repeated proposal or elapsed time guard leaves unresolved disagreement visible in the preview.
+- **One specialist** works directly in the assigned session.
+- **Multiple specialists** challenge the proposal in Grill rounds. The lead responds to objections. Any remaining disagreements go into the internal review.
 - **Software projects** use the native Decomposer. Hephaestus leads, Apollo covers acceptance, and the lead task depends on the contributors.
-- **Review** supports a direct response, a file, a new project or a proposed change to an existing project. Approve, request a revision or reject. An existing file that changed after preview requires a fresh review.
 
-[Read the state transitions](docs/team/README.md) · [Inspect the room contract](docs/team/PLANNING_ROOM.md) · [Review the approval bridge](olympus/approval_bridge.py)
+### What happens before you see a draft
+
+Olympus Hermes compares the result with the original request, Zeus’s criteria, the Planning Room discussion and any feedback you supplied. Apollo checks the requirements and acceptance evidence independently. **When Apollo leads the work, Athena takes the independent review.** Both reviewers must accept the same version before Olympus opens a decision card.
+
+A correctable gap goes back to the assigned specialists. A repeated draft or unresolved blocker can go to Zeus for a different approach or a hold. Zeus cannot waive either check. If only you can supply a missing fact, Olympus asks in the original conversation. Answering that question never approves a draft.
+
+### Your final decision
+
+Use the original conversation **or** the authenticated Kanban review card. Both refer to the same version. You only need to decide once per version.
+
+| Decision | Example reply | Result |
+| --- | --- | --- |
+| Approve | `approve` | Deliver the reviewed answer, file, new project or existing-project change. |
+| Request changes | `adjust Include the duplicate row number` | Retire the preview, reuse the initiative and sessions, then run both checks again. |
+| Reject and restart | `reject and restart` | Archive the attempt and send the original request to Zeus as a linked initiative. |
+
+A superseded card cannot approve a new version. If a target file changes after review, Olympus stops before overwriting it. Approval covers the reviewed result only. Deployment requires its own authority.
+
+[Trace a request](docs/team/README.md) · [See the review loop](docs/team/ACCEPTANCE.md) · [Inspect the room contract](docs/team/PLANNING_ROOM.md)
 
 ### Follow a Grill discussion
 
 Open **Bots → Planning Room** in Hermes. Watch for the planning card ID, round and speaker position. Each completed reply shows the specialist’s position, checks and limitations. The next speaker is named while the round is open. The final reply indicates whether everyone agreed. The room refreshes on the client’s normal schedule.
 
 Reading the discussion requires no message or extra model call. Olympus publishes each validated reply in its own settled transaction, so earlier replies remain visible if a later turn fails. Only a full round can establish consensus. The approval step and the final delivery still use the original conversation.
-
 
 ## Skills and knowledge
 
@@ -103,13 +119,14 @@ The JSON reports `native_execution_active: false`. Repeat the same command with 
 | [Routing](olympus/execution_choice.py) · [Chat](olympus/chat_router.py) | Owner input, pending choices, duplicates and revisions |
 | [Admission](olympus/team_workflow.py) · [Delegation](olympus/delegation.py) | Blocked intake, verified receipts, assignments and previews |
 | [Room](olympus/council.py) · [Grill](olympus/deliberation.py) | Membership, decomposition, turns and disagreement |
+| [Internal review](olympus/internal_review.py) · [Review tests](tests/test_internal_review.py) | Evidence, rework, escalation and version checks |
 | [Sessions](olympus/session_book.py) · [Approvals](olympus/approval_bridge.py) | Resumption and review across chat and Kanban |
 | [Team policy](config/team/policy.json) · [Operator guide](docs/team/RUNBOOKS.md) | Permissions, deployment prerequisites and recovery |
 | [Tests](tests/) · [CI](.github/workflows/validate.yml) | Offline checks and host-specific fixtures |
 
 ## Deployment status
 
-The current integration targets Hermes Agent 1.1.1. The Python modules implement an owner-initiated workflow. The gateway hook, authenticated profiles, native board, persistent room and knowledge service belong to the host. GitHub Actions validates the repository. Cloning or pushing this repository does not provision a server or authorize background execution.
+**Universe_OS v1.0 · 29 December 2026** covers the Olympus approval workflow on Hermes Agent 1.1.1. The gateway hook, authenticated profiles, native board, persistent room and knowledge service belong to the host. GitHub Actions validates the repository. Cloning or pushing this repository does not provision a server or authorize background execution.
 
 Start with the [current operating mode](CURRENT_OPERATING_MODE.md). The [foundation](docs/foundation.md), [architecture history](docs/architecture.md) and [earlier validation records](docs/validation/) explain previous milestones.
 

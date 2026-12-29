@@ -99,6 +99,15 @@ class Existing(unittest.TestCase):
             self.assertEqual(public.call_count,len(team)+1)  # each vote and one contribution round
         self.assertEqual(result['status'],'awaiting_user_approval')
         self.assertEqual(self.file.read_text(),'x = 1\n')
-        result.update(request=event['request'],version=self.r['version'])
+        result.update(request=event['request'],origin_sid='source',origin_profile='default')
+        from test_internal_review import Stub
+        from olympus import internal_review as gate
+        with self.assertRaises(ValueError):finalize(result,self.root)
+        (self.root/'turns').mkdir()
+        verifier=Stub(self.root,['ready','ready'])
+        result=asyncio.run(gate.drive(gate.reset(result,'first'),self.root,self.root,verifier,worker=verifier))
+        self.assertEqual(result['status'],gate.READY)
+        self.assertEqual(verifier.calls,[gate.APOLLO,gate.HERMES])
+        self.assertEqual(self.file.read_text(),'x = 1\n')
         finalize(result,self.root)
         self.assertEqual(self.file.read_text(),'x = 2\n')

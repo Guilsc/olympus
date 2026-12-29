@@ -1,8 +1,8 @@
 # Current operating mode
 
-**28 December 2026 · Owner-initiated Olympus work in Hermes**
+**29 December 2026 · Owner-initiated Olympus work in Hermes**
 
-Use [the team workflow](docs/team/README.md) for new initiatives and the [host guide](docs/team/RUNBOOKS.md) for integration. Hermes Core can handle a request independently. The Olympus route checks the owner and origin, admits work through Zeus, plans through Olympus Hermes and returns a versioned preview for review.
+Use [the team workflow](docs/team/README.md) for new initiatives and the [host guide](docs/team/RUNBOOKS.md) for integration. Hermes Core can handle a request independently. The Olympus route checks the owner and origin, admits work through Zeus, plans through Olympus Hermes and requires [two internal reviews](docs/team/ACCEPTANCE.md) before presenting a version for a single requester decision.
 
 | Scope | Authority |
 | --- | --- |
