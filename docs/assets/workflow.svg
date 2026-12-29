@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="684" viewBox="0 0 1080 684" role="img" aria-labelledby="title desc"><title id="title">From intake to approval</title><desc id="desc">A request is admitted, planned and assigned. One specialist works directly. Multiple specialists deliberate in the Planning Room. The lead returns a versioned preview. The user can revise, reject or approve it.</desc><rect width="1080" height="684" rx="16" fill="#2d3142"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="684" viewBox="0 0 1080 684" role="img" aria-labelledby="title desc"><title id="title">From intake to approval</title><desc id="desc">A request is admitted, planned and assigned. One specialist works directly. Multiple specialists deliberate in the Planning Room. Olympus Hermes and an independent reviewer check the same draft. The requester can approve, request changes or restart.</desc><rect width="1080" height="684" rx="16" fill="#2d3142"/>
 <text x="44" y="44" font-family="Geist Mono, DejaVu Sans Mono, monospace" font-size="17" font-weight="400" fill="#ff9966" text-anchor="start">OLYMPUS   /   NATIVE KANBAN</text>
 <text x="1036" y="44" font-family="Geist Mono, DejaVu Sans Mono, monospace" font-size="17" font-weight="400" fill="#c4c8d3" text-anchor="end">02   /   03</text>
 <text x="44" y="108" font-family="Georgia, DejaVu Serif, serif" font-size="43" font-weight="400" fill="#f5f5f5" text-anchor="start">One initiative, one decision trail</text>
@@ -13,11 +13,11 @@
 <circle cx="76" cy="345" r="7" fill="#c4c8d3"/>
 <text x="104" y="352" font-family="Geist, DejaVu Sans, sans-serif" font-size="23" font-weight="600" fill="#f5f5f5" text-anchor="start">Contributions</text>
 <circle cx="76" cy="475" r="7" fill="#c4c8d3"/>
-<text x="104" y="482" font-family="Geist, DejaVu Sans, sans-serif" font-size="23" font-weight="600" fill="#f5f5f5" text-anchor="start">Preview</text>
-<text x="328" y="482" font-family="Geist, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#c4c8d3" text-anchor="start">The lead combines the output, checks and limitations.</text>
+<text x="104" y="482" font-family="Geist, DejaVu Sans, sans-serif" font-size="23" font-weight="600" fill="#f5f5f5" text-anchor="start">Internal review</text>
+<text x="328" y="482" font-family="Geist, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#c4c8d3" text-anchor="start">Hermes and a second reviewer check the same draft.</text>
 <circle cx="76" cy="551" r="7" fill="#ff9966"/>
 <text x="104" y="558" font-family="Geist, DejaVu Sans, sans-serif" font-size="23" font-weight="600" fill="#ff9966" text-anchor="start">Your decision</text>
-<text x="328" y="558" font-family="Geist, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#c4c8d3" text-anchor="start">Approve this version, revise it or reject it.</text>
+<text x="328" y="558" font-family="Geist, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#c4c8d3" text-anchor="start">Approve, request changes or restart.</text>
 <circle cx="76" cy="619" r="7" fill="#c4c8d3"/>
 <text x="104" y="626" font-family="Geist, DejaVu Sans, sans-serif" font-size="23" font-weight="600" fill="#f5f5f5" text-anchor="start">Return</text>
 <text x="328" y="626" font-family="Geist, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#c4c8d3" text-anchor="start">Report the result in the original conversation.</text>

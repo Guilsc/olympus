@@ -108,6 +108,11 @@ def answer(raw):
         return raw
     if isinstance(d.get('output'),str):
         return '## Contribuição\n\n'+results(d)+'\n\n'+block(d['output'])
+    if d.get('verdict') in ('ready','revise','escalate','clarify'):
+        labels={'ready':'Validada','revise':'Devolver para correção','escalate':'Escalar','clarify':'Esclarecer'}
+        return '## Revisão interna · '+labels[d['verdict']]+'\n\n'+sections([
+            ('Conclusão',d.get('summary')),('Fundamento',d.get('reason')),('Evidências',d.get('evidence')),
+            ('Pendências',d.get('blockers')),('Pergunta',d.get('question'))])
     if 'lead' in d and isinstance(d.get('domains'),dict):
         rows = ['## Plano de Hermes', '**Responsável pela entrega** · '+name(d['lead']),
                 '| Especialista | Participação |\n| --- | --- |']
@@ -138,6 +143,15 @@ def answer(raw):
 def review(d):
     from .existing import summary
     mode = d.get('delivery_mode','')
+    if d.get('acceptance'):
+        from .internal_review import summary as evaluation
+        return '\n\n'.join(x for x in [
+            '## Solução pronta para decisão',MODES.get(mode,mode)+' · '+name(d['lead'])+' · '+d['version'],
+            ' · '.join(filter(None,[d['initiative_id'],d.get('review_card')])),
+            evaluation(d),'### Entrega após aprovação',d.get('destination'),
+            summary(d) if mode=='existing_project' else '',block(d['preview']),
+            '### Sua decisão',
+            'Na conversa ou no card, use **aprovo** para finalizar, **ajuste** seguido das mudanças para revisar ou **rejeito** para arquivar esta tentativa e reiniciar do pedido original.'] if x)
     return '\n\n'.join(['## Prévia para aprovação',
             '**'+MODES.get(mode,mode)+'** · '+name(d['lead'])+' · '+str(d['version']),
             ' · '.join(filter(None,[d['initiative_id'], d.get('review_card')])),

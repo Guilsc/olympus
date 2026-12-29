@@ -29,9 +29,9 @@ def intent(text,items):
     status=(rf'(?:(?:(?:qual (?:é )?o |mostre o )?(?:status|andamento)(?: (?:do|da) {work})?)'
             rf'|como (?:vai|está|anda) (?:o|a) {work}|show status)$')
     for action,pattern in (('status',status),
-                           ('approve',r'aprovo|aprovado|approve'),('reject',r'rejeito|rejeitado|reject'),
+                           ('approve',r'aprovo|aprovado|approve'),('reject',r'rejeito(?: e reiniciar| e recomeçar)?|rejeitar e reiniciar|rejeitado|reject(?: and restart)?'),
                            ('resume',r'retome|retomar|resume|continue'),('pause',r'pause|pausar'),
-                           ('cancel',r'cancele|cancelar|cancel'),('adjust',r'ajuste|corrija|revise|altere|change|adjust')):
+                           ('cancel',r'cancele|cancelar|cancel'),('adjust',r'ajuste|corrija|revise|altere|change|adjust|request changes')):
         if re.match('(?:'+pattern+r')\b',t):
             if action not in ('status','adjust') and (not re.fullmatch(pattern,t) or text.strip().endswith('?')):
                 return ambiguous

@@ -38,6 +38,7 @@ async def dispatch(ref,row,event,owner,root,handle,save):
     if folder.resolve()!=folder:raise ValueError('Invalid conversation')
     key=hashlib.sha256(incoming['event_id'].encode()).hexdigest()
     def read(p):return json.loads(p.read_text()) if p.exists() else {}
+    before=read(folder/'active.json')
     async with locked(folder,'executor-choice') as path:
         receipt=folder/('choice-'+key+'.json')
         state=read(path); decision=read(receipt)
@@ -45,8 +46,17 @@ async def dispatch(ref,row,event,owner,root,handle,save):
         if not decision:
             if (folder/(key+'.json')).exists():return await forward(row)
             prior=read(folder/'active.json')
-            active=prior.get('status')=='awaiting_user_approval'
+            if (before.get('review_card')!=prior.get('review_card')
+                    and (before.get('review_card') or prior.get('review_card'))
+                    and re.match(r'^(?:aprovo|aprovado|approve|reject|rejeito|rejeitado|rejeitar|cancel|cancelar|cancele|ajuste|adjust|request changes)\b',short)):
+                return 'A versão mudou enquanto a mensagem aguardava. Confira a solução atual antes de decidir.'
+            from .internal_review import PRIVATE
+            active=prior.get('status')=='awaiting_user_approval' or prior.get('status') in PRIVATE
             mode,task=explicit(text)
+            if prior.get('status') in PRIVATE and mode!='core':
+                return await forward(row)
+            if active and not mode and re.match(r'^(ajuste|adjust|revise|corrija|altere|request changes)\b',short):
+                return await forward(row)
             waiting=state.get('pending') and time.time()-state.get('at',0)<86400
             if waiting and short in ('cancelar','cancele','cancel','deixa pra lá'):
                 save(path,{});return 'Escolha cancelada. Nenhum card foi criado.'

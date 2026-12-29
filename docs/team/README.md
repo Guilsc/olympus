@@ -13,8 +13,9 @@ Suppose the owner asks for validation of duplicate records in an existing import
 | Plan | [Delegation](../../olympus/delegation.py) asks Olympus Hermes to account for all six domains. Apollo specifies the duplicate-row checks. Hephaestus owns the patch. An unassigned profile receives no turn. |
 | Decompose | The native Decomposer validates one child per assigned profile for a software project. The lead card depends on the contributors. The team verifies parentage, assignees and terminal evidence. |
 | Discuss | [Planning Room](PLANNING_ROOM.md) contains the six specialists. Only assigned profiles speak. The planning card identifies the thread. The lead responds after its peers. A solo assignment bypasses the group. |
-| Produce | [Skill selection](../../olympus/knowledge.py) can add references after discussion. Contributors return output, checks and limitations. The lead consolidates the preview. |
-| Review | [Chat](../../olympus/chat_router.py) and [Kanban](../../olympus/approval_bridge.py) share the review decision. The original files stay in place until approval. A stale preview or changed source requires reconciliation. |
+| Produce | [Skill selection](../../olympus/knowledge.py) can add references after discussion. Contributors return output, checks and limitations. The lead prepares a private draft. |
+| Check | [Internal review](ACCEPTANCE.md) returns a missing row number to the author. Apollo (Athena if Apollo leads) and Olympus Hermes must both verify the corrected draft. |
+| Decide | [Chat](../../olympus/chat_router.py) and [Kanban](../../olympus/approval_bridge.py) share the review decision. The original files stay in place until approval. A stale preview or changed source requires reconciliation. |
 | Deliver | [Existing-project delivery](../../olympus/existing.py) checks the allowed target and reviewed content. The owner gets the outcome in the original conversation. A local file update does not publish a release. |
 
 ## What persists
