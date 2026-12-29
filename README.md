@@ -1,11 +1,11 @@
-# Olympus
+# ![Olympus · Eight profiles, one final decision](docs/assets/olympus.svg)
 
 [![Repository checks](https://github.com/Guilsc/olympus/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Guilsc/olympus/actions/workflows/validate.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-2d3142)](LICENSE)
 
-**Olympus coordinates eight Hermes profiles around one request. The team checks its work before you decide whether to accept it.**
+**Olympus** coordinates eight Hermes profiles around one request. The team checks its work before you decide whether to accept it.
 
-Ask for a CSV importer that flags duplicate rows. Apollo defines what counts as a duplicate, Hephaestus builds the importer and Aphrodite writes the error message. If the draft misses the row number, the reviewers send it back to the team. You see the corrected version and its checks in the conversation where you asked.
+Ask for a CSV importer that flags duplicate rows. <img src="docs/assets/gods/apollo.svg" width="22" height="22" alt="" align="middle">&nbsp;Apollo defines what counts as a duplicate, <img src="docs/assets/gods/hephaestus.svg" width="22" height="22" alt="" align="middle">&nbsp;Hephaestus builds the importer and <img src="docs/assets/gods/aphrodite.svg" width="22" height="22" alt="" align="middle">&nbsp;Aphrodite writes the error message. If the draft misses the row number, the reviewers send it back to the team. You see the corrected version and its checks in the conversation where you asked.
 
 [Try it locally](#try-it-locally) · [Meet the team](#meet-the-team) · [Review a result](#your-final-decision) · [Connect Hermes](docs/team/RUNBOOKS.md) · [Changes](CHANGELOG.md)
 
@@ -13,12 +13,12 @@ Ask for a CSV importer that flags duplicate rows. Apollo defines what counts as 
 
 ## Choose who handles a request
 
-Hermes Core hosts the projects and receives the request. **Olympus Hermes** is a separate profile that coordinates the team once Zeus admits an initiative. In an integrated owner session, use an explicit prefix to choose a route.
+Hermes Core hosts the projects and receives the request. <img src="docs/assets/gods/hermes.svg" width="22" height="22" alt="" align="middle">&nbsp;Olympus Hermes is a separate profile that coordinates the team once <img src="docs/assets/gods/zeus.svg" width="22" height="22" alt="" align="middle">&nbsp;Zeus admits an initiative. In an integrated owner session, use an explicit prefix to choose a route.
 
 | Message | What happens |
 | --- | --- |
 | `Core: summarize this design` | The native Hermes session handles the request directly. |
-| `Olympus: create a project to validate CSV imports` | Zeus checks the request. If admitted, Olympus Hermes plans the work. |
+| `Olympus: create a project to validate CSV imports` | <img src="docs/assets/gods/zeus.svg" width="22" height="22" alt="" align="middle">&nbsp;Zeus checks scope and authority. <img src="docs/assets/gods/hermes.svg" width="22" height="22" alt="" align="middle">&nbsp;Olympus Hermes assigns the work. |
 | `Equipe Olympus` | Shows the team and its responsibilities without launching a task. |
 | `Crie um guia de importação` | An unassigned work request can prompt a choice. Reply `Core` or `Olympus` in that conversation. |
 
@@ -26,18 +26,18 @@ The router keeps the pending choice for up to 24 hours. It creates no card while
 
 ## Meet the team
 
-Eight profiles share a workflow. Six belong to the **Planning Room**. Zeus and Olympus Hermes stay outside the room so that admission, coordination and specialist work remain distinct.
+Two profiles govern and coordinate the initiative. The six specialists share one permanent **Planning Room**. Only those assigned to the initiative take part in its discussion.
 
 | Profile | Accountable for | Example |
-| --- | --- | --- |
-| [Zeus](config/governor.md) | Scope, authority and admission | Separate a request to draft a release from permission to publish it. |
-| [Olympus Hermes](config/orchestrator.md) | Lead selection, dependencies and handoffs | Assign an API rollout to engineering and request acceptance criteria from Apollo. |
-| [Apollo](config/domain_owners/professional_delivery.md) | Business outcomes, requirements and UAT | Specify how a duplicate import should be reported. |
-| [Athena](config/domain_owners/research_learning.md) | Research and evidence | Compare conflicting sources and identify what is still unknown. |
-| [Hephaestus](config/domain_owners/systems_automation.md) | Software, infrastructure and automation | Implement a migration with regression tests and a rollback path. |
-| [Aphrodite](config/domain_owners/creative_media.md) | Design, content and media | Design the error state and write the recovery instructions. |
-| [Hestia](config/domain_owners/personal_life.md) | Personal planning and routines | Build a travel plan around time, budget and accessibility. |
-| [Prometheus](config/domain_owners/experimentation.md) | Experiments and uncertainty | Compare two approaches with a measurable stopping rule. |
+| :---: | --- | --- |
+| <img src="docs/assets/gods/zeus.svg" width="50" height="50" alt="" align="middle"><br>[Zeus](config/governor.md) | Scope, authority and admission | Separate a request to draft a release from permission to publish it. |
+| <img src="docs/assets/gods/hermes.svg" width="50" height="50" alt="" align="middle"><br>[Olympus Hermes](config/orchestrator.md) | Lead selection, dependencies and handoffs | Assign an API rollout to engineering and assign a separate owner for acceptance criteria. |
+| <img src="docs/assets/gods/apollo.svg" width="50" height="50" alt="" align="middle"><br>[Apollo](config/domain_owners/professional_delivery.md) | Business outcomes, requirements and UAT | Specify how a duplicate import should be reported. |
+| <img src="docs/assets/gods/athena.svg" width="50" height="50" alt="" align="middle"><br>[Athena](config/domain_owners/research_learning.md) | Research and evidence | Compare conflicting sources and identify what is still unknown. |
+| <img src="docs/assets/gods/hephaestus.svg" width="50" height="50" alt="" align="middle"><br>[Hephaestus](config/domain_owners/systems_automation.md) | Software, infrastructure and automation | Implement a migration with regression tests and a rollback path. |
+| <img src="docs/assets/gods/aphrodite.svg" width="50" height="50" alt="" align="middle"><br>[Aphrodite](config/domain_owners/creative_media.md) | Design, content and media | Design the error state and write the recovery instructions. |
+| <img src="docs/assets/gods/hestia.svg" width="50" height="50" alt="" align="middle"><br>[Hestia](config/domain_owners/personal_life.md) | Personal planning and routines | Build a travel plan around time, budget and accessibility. |
+| <img src="docs/assets/gods/prometheus.svg" width="50" height="50" alt="" align="middle"><br>[Prometheus](config/domain_owners/experimentation.md) | Experiments and uncertainty | Compare two approaches with a measurable stopping rule. |
 
 The [role directory](OLYMPUS_ROLE_DIRECTORY.md) explains the boundaries. The [machine-readable registry](config/team/roles.json) defines the roles. A profile name grants no permissions by itself.
 
@@ -49,13 +49,13 @@ The [role directory](OLYMPUS_ROLE_DIRECTORY.md) explains the boundaries. The [ma
 
 - **One specialist** works directly in the assigned session.
 - **Multiple specialists** challenge the proposal in Grill rounds. The lead responds to objections. Any remaining disagreements go into the internal review.
-- **Software projects** use the native Decomposer. Hephaestus leads, Apollo covers acceptance, and the lead task depends on the contributors.
+- **Software projects** use the native Decomposer. <img src="docs/assets/gods/hephaestus.svg" width="22" height="22" alt="" align="middle">&nbsp;Hephaestus leads, <img src="docs/assets/gods/apollo.svg" width="22" height="22" alt="" align="middle">&nbsp;Apollo defines acceptance criteria, and the lead task depends on the contributors.
 
 ### What happens before you see a draft
 
-Olympus Hermes compares the result with the original request, Zeus’s criteria, the Planning Room discussion and any feedback you supplied. Apollo checks the requirements and acceptance evidence independently. **When Apollo leads the work, Athena takes the independent review.** Both reviewers must accept the same version before Olympus opens a decision card.
+<img src="docs/assets/gods/hermes.svg" width="22" height="22" alt="" align="middle">&nbsp;Olympus Hermes compares the result with the original request, <img src="docs/assets/gods/zeus.svg" width="22" height="22" alt="" align="middle">&nbsp;Zeus’s criteria, the Planning Room discussion and any feedback you supplied. <img src="docs/assets/gods/apollo.svg" width="22" height="22" alt="" align="middle">&nbsp;Apollo checks the requirements and acceptance evidence independently. If he leads the work, <img src="docs/assets/gods/athena.svg" width="22" height="22" alt="" align="middle">&nbsp;Athena takes the independent review. Both reviewers must accept the same version before Olympus opens a decision card.
 
-A correctable gap goes back to the assigned specialists. A repeated draft or unresolved blocker can go to Zeus for a different approach or a hold. Zeus cannot waive either check. If only you can supply a missing fact, Olympus asks in the original conversation. Answering that question never approves a draft.
+A correctable gap goes back to the assigned specialists. A repeated draft or unresolved blocker can go to <img src="docs/assets/gods/zeus.svg" width="22" height="22" alt="" align="middle">&nbsp;Zeus for a different approach or a hold. Neither check can be waived. If only you can supply a missing fact, Olympus asks in the original conversation. Answering that question never approves a draft.
 
 ### Your final decision
 
@@ -65,7 +65,7 @@ Use the original conversation **or** the authenticated Kanban review card. Both 
 | --- | --- | --- |
 | Approve | `approve` | Deliver the reviewed answer, file, new project or existing-project change. |
 | Request changes | `adjust Include the duplicate row number` | Retire the preview, reuse the initiative and sessions, then run both checks again. |
-| Reject and restart | `reject and restart` | Archive the attempt and send the original request to Zeus as a linked initiative. |
+| Reject and restart | `reject and restart` | Archive the attempt and submit the original request for a new, linked admission. |
 
 A superseded card cannot approve a new version. If a target file changes after review, Olympus stops before overwriting it. Approval covers the reviewed result only. Deployment requires its own authority.
 
@@ -133,3 +133,7 @@ Start with the [current operating mode](CURRENT_OPERATING_MODE.md). The [foundat
 ## Project policies
 
 External contributions are currently paused. See [contributing](CONTRIBUTING.md), [private security reporting](SECURITY.md) and the [MIT license](LICENSE).
+
+### Artwork
+
+The eight emblems match the active Olympus profiles in Hermes. The banner and diagrams feature Zeus, Hermes, Hephaestus and Athena from [Hermes Pantheon](https://github.com/Adolanium/hermes-pantheon) v0.5.0 by Adolanium ([MIT license](docs/assets/PANTHEON-LICENSE.txt)).
